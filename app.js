@@ -1246,4 +1246,26 @@ function exportSalesPDF() {
     total
   );
 }
+function exportPurchasePDF() {
+  const rows = (db.purchases || []).map(p => [
+    p.date || "",
+    p.medicineName || p.medicine || "",
+    p.quantity || p.qty || 0,
+    p.expiry || "",
+    p.supplier || "-",
+    p.total || 0
+  ]);
+
+  const total = (db.purchases || []).reduce(
+    (n, p) => n + Number(p.total || 0), 0
+  );
+
+  createProfessionalPDF(
+    "Purchase Report",
+    ["Date", "Medicine", "Quantity", "Expiry", "Supplier", "Total (Rs)"],
+    rows,
+    "pharmadesk-purchase.pdf",
+    total
+  );
+}
 
