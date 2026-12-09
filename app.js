@@ -1183,7 +1183,7 @@ const doc = new JsPDF();
   doc.setTextColor(70, 70, 70);
   doc.setFontSize(10);
   doc.text("Generated: " + new Date().toLocaleString(), 14, 42);
-autoTable(doc, {
+doc.autoTable({
   startY: 50,
   head: [headers],
   body: rows,
