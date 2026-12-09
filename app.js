@@ -1175,7 +1175,8 @@ const doc = new JsPDF();
 
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(20);
-  doc.text("PharmaDesk", 14, 14);
+  const pharmacyName = db.settings?.clinicName || "Pharmacy";
+doc.text(pharmacyName, 14, 14);
 
   doc.setFontSize(12);
   doc.text(title, 14, 24);
