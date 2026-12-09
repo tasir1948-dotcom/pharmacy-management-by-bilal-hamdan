@@ -1083,6 +1083,9 @@ $("barcodeSearch")?.addEventListener("input", () => {
 });
   $("purchaseForm")?.addEventListener("submit",savePurchase);
   $("invoiceSettingsForm")?.addEventListener("submit",saveInvoiceSettings);
+  $("exportStockPDF")?.addEventListener("click",exportStockPDF);
+$("exportSalesPDF")?.addEventListener("click",exportSalesPDF);
+$("exportPurchasePDF")?.addEventListener("click",exportPurchasePDF);
 if ($("invoiceSettingsForm")) loadInvoiceSettings();
   $("exportTop")?.addEventListener("click",exportData);
   $("exportSales")?.addEventListener("click",exportSales);
