@@ -1311,6 +1311,48 @@ function exportSalesPDF() {
     total
   );
 }
+function exportProfitPDF() {
+  const from=$("profitFrom")?.value;
+  const to=$("profitTo")?.value;
+
+  const sales=(db.sales||[]).filter(s=>{
+    const date=String(s.date||"").slice(0,10);
+    return (!from||date>=from)&&(!to||date<=to);
+  });
+
+  const rows=sales.map(s=>{
+    const revenue=Number(s.total||0);
+    const cost=(s.items||[]).reduce(
+      (n,i)=>n+Number(i.totalCost||0),0
+    );
+
+    return [
+      s.date||"",
+      s.customer||"Walk-in",
+      revenue,
+      cost,
+      revenue-cost
+    ];
+  });
+
+  const revenue=sales.reduce(
+    (n,s)=>n+Number(s.total||0),0
+  );
+
+  const cost=sales.reduce(
+    (n,s)=>n+(s.items||[]).reduce(
+      (x,i)=>x+Number(i.totalCost||0),0
+    ),0
+  );
+
+  createProfessionalPDF(
+    "Profit & Loss Report",
+    ["Date","Customer","Revenue (Rs)","Cost (Rs)","Profit (Rs)"],
+    rows,
+    "pharmadesk-profit-loss.pdf",
+    revenue-cost
+  );
+}
 function exportPurchasePDF() {
   const rows = (db.purchases || []).map(p => [
     p.date || "",
