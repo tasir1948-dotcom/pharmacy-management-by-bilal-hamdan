@@ -754,14 +754,53 @@ function changeCartQty(id,amount) {
   renderCart();
 }
 async function completeSale() {
-  if(!cart.length){toast("Please add items to the bill.");return;}
-  for(const item of cart){const m=db.medicines.find(x=>x.id===item.id);if(!m||Number(m.qty)<item.qty||isExpired(m)){toast(`Stock problem: ${item.name}`);return;}}
-  const items=cart.map(i=>({...i,subtotal:i.price*i.qty}));
+  if(!cart.length){
+    toast("Please add items to the bill.");
+    return;
+  }
+
+  for(const item of cart){
+    const m=db.medicines.find(x=>x.id===item.id);
+    if(!m||Number(m.qty)<item.qty||isExpired(m)){
+      toast(`Stock problem: ${item.name}`);
+      return;
+    }
+  }
+
+  const items=cart.map(i=>{
+    const m=db.medicines.find(x=>x.id===i.id);
+    const cost=Number(m.cost||0);
+
+    return {
+      ...i,
+      cost,
+      subtotal:i.price*i.qty,
+      totalCost:cost*i.qty,
+      profit:(Number(i.price)-cost)*i.qty
+    };
+  });
+
   const total=items.reduce((n,i)=>n+i.subtotal,0);
-  for(const item of cart){const m=db.medicines.find(x=>x.id===item.id);m.qty=Number(m.qty)-item.qty;}
-  db.sales.push({id:makeId(),date:today(),customer:$("customerName")?.value.trim()||"Walk-in",items,total});
-  cart=[]; if($("customerName"))$("customerName").value="";
-  await saveData(); renderAll(); toast("Sale completed successfully.");
+
+  for(const item of cart){
+    const m=db.medicines.find(x=>x.id===item.id);
+    m.qty=Number(m.qty)-item.qty;
+  }
+
+  db.sales.push({
+    id:makeId(),
+    date:today(),
+    customer:$("customerName")?.value.trim()||"Walk-in",
+    items,
+    total
+  });
+
+  cart=[];
+  if($("customerName"))$("customerName").value="";
+
+  await saveData();
+  renderAll();
+  toast("Sale completed successfully.");
 }
 
 /* ================= PURCHASES ================= */
