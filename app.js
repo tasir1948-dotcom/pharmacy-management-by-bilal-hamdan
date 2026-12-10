@@ -1012,12 +1012,35 @@ function printInvoice(saleId) {
 /* ================= REPORTS ================= */
 function renderReports() {
   const sales=db.sales;
+
   const total=sales.reduce((n,s)=>n+Number(s.total||0),0);
+
   const units=sales.reduce((n,s)=>n+(s.items||[]).reduce((x,i)=>x+Number(i.qty||0),0),0);
 
   if($("reportTotal"))$("reportTotal").textContent=money(total);
   if($("reportCount"))$("reportCount").textContent=sales.length;
   if($("reportUnits"))$("reportUnits").textContent=units;
+
+  // PROFIT & LOSS CALCULATION
+  const from=$("profitFrom")?.value;
+  const to=$("profitTo")?.value;
+
+  const filteredSales=sales.filter(s=>{
+    const date=String(s.date||"").slice(0,10);
+    return (!from||date>=from)&&(!to||date<=to);
+  });
+
+  const revenue=filteredSales.reduce((n,s)=>n+Number(s.total||0),0);
+
+  const cost=filteredSales.reduce((n,s)=>
+    n+(s.items||[]).reduce((x,i)=>
+      x+Number(i.totalCost||0),0),0);
+
+  const profit=revenue-cost;
+
+  if($("profitRevenue"))$("profitRevenue").textContent=money(revenue);
+  if($("profitCost"))$("profitCost").textContent=money(cost);
+  if($("grossProfit"))$("grossProfit").textContent=money(profit);
 
   const target=$("salesTable");
   if(!target)return;
@@ -1051,7 +1074,6 @@ function renderReports() {
   </table>`
   : `<p class="empty-state">No sales recorded yet.</p>`;
 }
-
 /* ================= EXPORT ================= */
 function downloadFile(content,filename,type) {
   const blob=new Blob([content],{type}), url=URL.createObjectURL(blob), a=document.createElement("a");
