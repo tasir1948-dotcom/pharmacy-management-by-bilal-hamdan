@@ -170,6 +170,52 @@
   <button class="btn btn-light" id="exportSales">Download sales CSV</button>
 </div></div>
       <div class="stats-grid report-stats"><article class="stat-card"><span>Total sales recorded</span><strong id="reportTotal">Rs 0</strong><small>All saved transactions</small></article><article class="stat-card"><span>Transactions</span><strong id="reportCount">0</strong><small>Number of sales</small></article><article class="stat-card"><span>Units sold</span><strong id="reportUnits">0</strong><small>Across all transactions</small></article></div>
+      <!-- PROFIT & LOSS REPORT -->
+<article class="panel">
+  <div class="panel-heading">
+    <div>
+      <h3>Profit & Loss Report</h3>
+      <p>Calculate sales revenue, medicine cost and gross profit.</p>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <label>
+      From date
+      <input type="date" id="profitFrom">
+    </label>
+
+    <label>
+      To date
+      <input type="date" id="profitTo">
+    </label>
+
+    <button class="btn btn-primary" id="filterProfit">
+      Apply Filter
+    </button>
+  </div>
+
+  <div class="stats-grid report-stats">
+    <article class="stat-card">
+      <span>Total Revenue</span>
+      <strong id="profitRevenue">Rs 0</strong>
+      <small>Sales income</small>
+    </article>
+
+    <article class="stat-card">
+      <span>Medicine Cost</span>
+      <strong id="profitCost">Rs 0</strong>
+      <small>Cost of medicines sold</small>
+    </article>
+
+    <article class="stat-card">
+      <span>Gross Profit</span>
+      <strong id="grossProfit">Rs 0</strong>
+      <small>Revenue minus medicine cost</small>
+    </article>
+  </div>
+</article>
+<!-- END PROFIT & LOSS REPORT -->
       <article class="panel"><div class="panel-heading"><div><h3>Sales history</h3><p>Saved transactions on this device</p></div></div><div id="salesTable" class="table-wrap"></div></article>
     </section>
 <section class="page" id="page-settings">
