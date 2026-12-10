@@ -1136,6 +1136,9 @@ $("barcodeSearch")?.addEventListener("input", () => {
   });
   $("clearCart")?.addEventListener("click",()=>{cart=[];renderCart();});
   $("completeSale")?.addEventListener("click",completeSale);
+  $("filterProfit")?.addEventListener("click",renderReports);
+$("profitFrom")?.addEventListener("change",renderReports);
+$("profitTo")?.addEventListener("change",renderReports);
   $("salesTable")?.addEventListener("click", event => {
   const button = event.target.closest("[data-print-sale]");
   if (!button) return;
