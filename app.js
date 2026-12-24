@@ -917,7 +917,8 @@ const paperWidth = printSize === "Custom"
           color: #222;
         }
         .invoice {
-          max-width: 700px;
+          width: ${paperWidth};
+max-width: 100%;
           margin: auto;
         }
         h1 {
