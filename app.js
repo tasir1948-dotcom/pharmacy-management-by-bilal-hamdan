@@ -459,6 +459,8 @@ function saveInvoiceSettings(event) {
     contact: $("invoiceContact").value.trim(),
     whatsapp: $("invoiceWhatsapp").value.trim(),
     address: $("invoiceAddress").value.trim()
+    printSize: $("invoicePrintSize").value,
+customWidth: $("invoiceCustomWidth").value
   };
 
   saveData();
