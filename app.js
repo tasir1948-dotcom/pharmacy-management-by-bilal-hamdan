@@ -946,10 +946,11 @@ max-width: 100%;
           border-collapse: collapse;
         }
         th, td {
-          border: 1px solid #ddd;
-          padding: 10px;
-          text-align: left;
-        }
+  border: 1px solid #ddd;
+  padding: 4px;
+  text-align: left;
+  font-size: 11px;
+}
         th {
           background: #123b35;
           color: white;
