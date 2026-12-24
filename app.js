@@ -792,6 +792,7 @@ async function completeSale() {
     id:makeId(),
     date:today(),
     customer:$("customerName")?.value.trim()||"Walk-in",
+    paymentMode,
     items,
     total
   });
