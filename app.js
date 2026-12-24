@@ -1029,6 +1029,21 @@ const creditTotal=sales
 
 if($("cashSales"))$("cashSales").textContent=money(cashTotal);
 if($("creditSales"))$("creditSales").textContent=money(creditTotal);
+  const easyPaisaTotal=sales
+  .filter(s=>s.paymentMode==="EasyPaisa")
+  .reduce((n,s)=>n+Number(s.total||0),0);
+
+const jazzCashTotal=sales
+  .filter(s=>s.paymentMode==="JazzCash")
+  .reduce((n,s)=>n+Number(s.total||0),0);
+
+const bankTotal=sales
+  .filter(s=>s.paymentMode==="Bank Transfer")
+  .reduce((n,s)=>n+Number(s.total||0),0);
+
+if($("easyPaisaSales"))$("easyPaisaSales").textContent=money(easyPaisaTotal);
+if($("jazzCashSales"))$("jazzCashSales").textContent=money(jazzCashTotal);
+if($("bankSales"))$("bankSales").textContent=money(bankTotal);
 
   const units=sales.reduce((n,s)=>n+(s.items||[]).reduce((x,i)=>x+Number(i.qty||0),0),0);
 
