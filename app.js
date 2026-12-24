@@ -919,14 +919,16 @@ function printInvoice(saleId) {
         }
 
         body {
-          font-family: "Arial", sans-serif;
-font-weight: 600;
-color: #000;
-          padding: 2mm;
-          margin: 0;
-          color: #222;
-          font-size: 12px;
-        }
+  font-family: Arial, sans-serif;
+  font-weight: normal;
+  padding: 2mm;
+  margin: 0;
+  color: #000;
+  font-size: 12px;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
 
         .invoice {
           width: ${paperWidth};
