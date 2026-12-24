@@ -448,6 +448,8 @@ function loadInvoiceSettings() {
   $("invoiceContact").value = settings.contact || "";
   $("invoiceWhatsapp").value = settings.whatsapp || "";
   $("invoiceAddress").value = settings.address || "";
+  $("invoicePrintSize").value = settings.printSize || "80mm";
+$("invoiceCustomWidth").value = settings.customWidth || "";
 }
 
 function saveInvoiceSettings(event) {
