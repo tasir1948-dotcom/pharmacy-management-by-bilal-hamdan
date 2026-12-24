@@ -194,6 +194,16 @@
   <input id="purchaseExpiry" type="date" required>
 </label>
         <label>Supplier name<input id="purchaseSupplier" placeholder="Supplier / distributor"></label>
+        <label>Payment Mode
+  <select id="purchasePaymentMode">
+    <option value="Cash">Cash</option>
+    <option value="EasyPaisa">EasyPaisa</option>
+    <option value="JazzCash">JazzCash</option>
+    <option value="Bank Transfer">Bank Transfer</option>
+    <option value="Credit">Credit / Udhaar</option>
+    <option value="Other">Other</option>
+  </select>
+</label>
         <label>Purchase cost per unit (Rs)<input id="purchaseCost" type="number" min="0" step="0.01" placeholder="Optional"></label>
         <div class="form-actions"><button class="btn btn-primary" type="submit">Save purchase</button></div>
       </form></article>
