@@ -1065,6 +1065,7 @@ function renderReports() {
         <tr>
           <td>${escapeHTML(s.date)}</td>
           <td>${escapeHTML(s.customer||"Walk-in")}</td>
+          <td>${escapeHTML(s.paymentMode||"Cash")}</td>
           <td>${(s.items||[]).reduce((n,i)=>n+Number(i.qty||0),0)}</td>
           <td>${money(s.total)}</td>
           <td>
