@@ -1019,6 +1019,16 @@ function renderReports() {
   const sales=db.sales;
 
   const total=sales.reduce((n,s)=>n+Number(s.total||0),0);
+  const cashTotal=sales
+  .filter(s=>s.paymentMode==="Cash")
+  .reduce((n,s)=>n+Number(s.total||0),0);
+
+const creditTotal=sales
+  .filter(s=>s.paymentMode==="Credit")
+  .reduce((n,s)=>n+Number(s.total||0),0);
+
+if($("cashSales"))$("cashSales").textContent=money(cashTotal);
+if($("creditSales"))$("creditSales").textContent=money(creditTotal);
 
   const units=sales.reduce((n,s)=>n+(s.items||[]).reduce((x,i)=>x+Number(i.qty||0),0),0);
 
