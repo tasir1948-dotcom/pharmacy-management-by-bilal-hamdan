@@ -919,7 +919,9 @@ function printInvoice(saleId) {
         }
 
         body {
-          font-family: Arial, sans-serif;
+          font-family: "Arial", sans-serif;
+font-weight: 600;
+color: #000;
           padding: 2mm;
           margin: 0;
           color: #222;
