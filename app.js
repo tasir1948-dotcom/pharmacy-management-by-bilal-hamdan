@@ -881,6 +881,13 @@ function printInvoice(saleId) {
 
   const settings = db.settings || {};
   const clinicName = settings.clinicName || "PharmaDesk";
+  const printSize = settings.printSize || "80mm";
+const customWidth = Number(settings.customWidth) || 80;
+const paperWidth = printSize === "Custom"
+  ? customWidth + "mm"
+  : printSize === "A4"
+  ? "210mm"
+  : printSize;
 
   const invoiceWindow = window.open("", "_blank");
 
