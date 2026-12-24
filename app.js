@@ -821,6 +821,7 @@ async function savePurchase(event) {
   if($("purchaseCost").value!=="")m.cost=cost;
   db.purchases.push({id:makeId(),medicineId:id,medicineName:m.name,quantity,
    supplier:$("purchaseSupplier").value.trim(),
+   paymentMode:$("purchasePaymentMode").value,
 expiry:$("purchaseExpiry").value,
 cost,
 total:cost*quantity,
