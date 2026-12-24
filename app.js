@@ -912,10 +912,11 @@ const paperWidth = printSize === "Custom"
       <title>${escapeHTML(clinicName)} Invoice</title>
       <style>
         body {
-          font-family: Arial, sans-serif;
-          padding: 25px;
-          color: #222;
-        }
+  font-family: Arial, sans-serif;
+  padding: 3mm;
+  margin: 0;
+  color: #222;
+}
         .invoice {
           width: ${paperWidth};
 max-width: 100%;
