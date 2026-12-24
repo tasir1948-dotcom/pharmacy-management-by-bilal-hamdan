@@ -950,30 +950,116 @@ max-width: 100%;
   padding: 4px;
   text-align: left;
   font-size: 11px;
+  * {
+  box-sizing: border-box;
 }
-        th {
-          background: #123b35;
-          color: white;
-        }
-        .total {
-          text-align: right;
-          margin-top: 25px;
-          font-size: 20px;
-          font-weight: bold;
-        }
-        .footer {
-          text-align: center;
-          margin-top: 45px;
-          color: #666;
-        }
-        button {
-          padding: 10px 18px;
-          margin: 15px 5px;
-          cursor: pointer;
-        }
-        @media print {
-          button { display: none; }
-        }
+
+body {
+  font-family: Arial, sans-serif;
+  padding: 2mm;
+  margin: 0;
+  color: #222;
+  font-size: 12px;
+}
+
+.invoice {
+  width: ${paperWidth};
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  text-align: center;
+  color: #123b35;
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.clinic-info {
+  text-align: center;
+  line-height: 1.4;
+  color: #444;
+  font-size: 11px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.info {
+  margin: 10px 0;
+  line-height: 1.5;
+  font-size: 11px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 4px 2px;
+  text-align: left;
+  font-size: 10px;
+  overflow-wrap: break-word;
+}
+
+th {
+  background: #123b35;
+  color: white;
+}
+
+.total {
+  text-align: right;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 18px;
+  color: #555;
+  font-size: 10px;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 12px 4px;
+  cursor: pointer;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  body {
+    padding: 2mm;
+    margin: 0;
+  }
+
+  button {
+    display: none !important;
+  }
+
+  .invoice {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  th {
+    background: #123b35 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
       </style>
     </head>
     <body>
