@@ -781,6 +781,7 @@ async function completeSale() {
   });
 
   const total=items.reduce((n,i)=>n+i.subtotal,0);
+  const paymentMode=$("salePaymentMode").value;
 
   for(const item of cart){
     const m=db.medicines.find(x=>x.id===item.id);
