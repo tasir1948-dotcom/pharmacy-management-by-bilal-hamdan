@@ -979,6 +979,8 @@ function printInvoice(saleId) {
           <b>Invoice ID:</b> ${escapeHTML(sale.id)}<br>
           <b>Date:</b> ${escapeHTML(sale.date)}<br>
           <b>Customer:</b> ${escapeHTML(sale.customer || "Walk-in")}
+          <br>
+<b>Payment Mode:</b> ${escapeHTML(sale.paymentMode || "Cash")}
         </div>
 
         <table>
