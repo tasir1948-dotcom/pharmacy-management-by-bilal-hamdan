@@ -870,7 +870,8 @@ function renderPurchases() {
     </table>
   `:`<p class="empty-state">No purchases recorded yet.</p>`;
 }
-/* ================= PRINT INVOICE ================= */
+
+ /* ================= PRINT INVOICE ================= */
 function printInvoice(saleId) {
   const sale = db.sales.find(s => s.id === saleId);
 
@@ -882,12 +883,13 @@ function printInvoice(saleId) {
   const settings = db.settings || {};
   const clinicName = settings.clinicName || "PharmaDesk";
   const printSize = settings.printSize || "80mm";
-const customWidth = Number(settings.customWidth) || 80;
-const paperWidth = printSize === "Custom"
-  ? customWidth + "mm"
-  : printSize === "A4"
-  ? "210mm"
-  : printSize;
+  const customWidth = Number(settings.customWidth) || 80;
+
+  const paperWidth = printSize === "Custom"
+    ? customWidth + "mm"
+    : printSize === "A4"
+    ? "210mm"
+    : printSize;
 
   const invoiceWindow = window.open("", "_blank");
 
@@ -910,158 +912,121 @@ const paperWidth = printSize === "Custom"
     <html>
     <head>
       <title>${escapeHTML(clinicName)} Invoice</title>
+
       <style>
+        * {
+          box-sizing: border-box;
+        }
+
         body {
-  font-family: Arial, sans-serif;
-  padding: 3mm;
-  margin: 0;
-  color: #222;
-}
+          font-family: Arial, sans-serif;
+          padding: 2mm;
+          margin: 0;
+          color: #222;
+          font-size: 12px;
+        }
+
         .invoice {
           width: ${paperWidth};
-max-width: 100%;
-          margin: auto;
+          max-width: 100%;
+          margin: 0 auto;
+          overflow-wrap: break-word;
         }
+
         h1 {
           text-align: center;
           color: #123b35;
-          margin-bottom: 8px;
+          font-size: 18px;
+          margin: 0 0 5px;
         }
+
         .clinic-info {
           text-align: center;
-          line-height: 1.7;
-          color: #555;
-          font-size: 14px;
+          line-height: 1.4;
+          color: #444;
+          font-size: 11px;
         }
+
         h2 {
           text-align: center;
-          margin-top: 25px;
+          font-size: 14px;
+          margin: 10px 0;
         }
+
         .info {
-          margin: 25px 0;
-          line-height: 1.8;
+          margin: 10px 0;
+          line-height: 1.5;
+          font-size: 11px;
         }
+
         table {
           width: 100%;
           border-collapse: collapse;
+          table-layout: fixed;
         }
+
         th, td {
-  border: 1px solid #ddd;
-  padding: 4px;
-  text-align: left;
-  font-size: 11px;
-  * {
-  box-sizing: border-box;
-}
+          border: 1px solid #999;
+          padding: 4px 2px;
+          text-align: left;
+          font-size: 10px;
+          overflow-wrap: break-word;
+        }
 
-body {
-  font-family: Arial, sans-serif;
-  padding: 2mm;
-  margin: 0;
-  color: #222;
-  font-size: 12px;
-}
+        th {
+          background: #123b35;
+          color: white;
+        }
 
-.invoice {
-  width: ${paperWidth};
-  max-width: 100%;
-  margin: 0 auto;
-  overflow-wrap: break-word;
-}
+        .total {
+          text-align: right;
+          margin-top: 12px;
+          font-size: 15px;
+          font-weight: bold;
+        }
 
-h1 {
-  text-align: center;
-  color: #123b35;
-  font-size: 18px;
-  margin: 0 0 5px;
-}
+        .footer {
+          text-align: center;
+          margin-top: 18px;
+          color: #555;
+          font-size: 10px;
+        }
 
-.clinic-info {
-  text-align: center;
-  line-height: 1.4;
-  color: #444;
-  font-size: 11px;
-}
+        button {
+          padding: 8px 12px;
+          margin: 12px 4px;
+          cursor: pointer;
+        }
 
-h2 {
-  text-align: center;
-  font-size: 14px;
-  margin: 10px 0;
-}
+        @media print {
+          @page {
+            margin: 0;
+          }
 
-.info {
-  margin: 10px 0;
-  line-height: 1.5;
-  font-size: 11px;
-}
+          body {
+            padding: 2mm;
+            margin: 0;
+          }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
+          button {
+            display: none !important;
+          }
 
-th, td {
-  border: 1px solid #999;
-  padding: 4px 2px;
-  text-align: left;
-  font-size: 10px;
-  overflow-wrap: break-word;
-}
+          .invoice {
+            width: 100%;
+            max-width: 100%;
+          }
 
-th {
-  background: #123b35;
-  color: white;
-}
-
-.total {
-  text-align: right;
-  margin-top: 12px;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 18px;
-  color: #555;
-  font-size: 10px;
-}
-
-button {
-  padding: 8px 12px;
-  margin: 12px 4px;
-  cursor: pointer;
-}
-
-@media print {
-  @page {
-    margin: 0;
-  }
-
-  body {
-    padding: 2mm;
-    margin: 0;
-  }
-
-  button {
-    display: none !important;
-  }
-
-  .invoice {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  th {
-    background: #123b35 !important;
-    color: white !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}
+          th {
+            background: #123b35 !important;
+            color: white !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+        }
       </style>
     </head>
+
     <body>
       <div class="invoice">
 
@@ -1078,9 +1043,8 @@ button {
         <div class="info">
           <b>Invoice ID:</b> ${escapeHTML(sale.id)}<br>
           <b>Date:</b> ${escapeHTML(sale.date)}<br>
-          <b>Customer:</b> ${escapeHTML(sale.customer || "Walk-in")}
-          <br>
-<b>Payment Mode:</b> ${escapeHTML(sale.paymentMode || "Cash")}
+          <b>Customer:</b> ${escapeHTML(sale.customer || "Walk-in")}<br>
+          <b>Payment Mode:</b> ${escapeHTML(sale.paymentMode || "Cash")}
         </div>
 
         <table>
@@ -1092,6 +1056,7 @@ button {
               <th>Subtotal</th>
             </tr>
           </thead>
+
           <tbody>${items}</tbody>
         </table>
 
