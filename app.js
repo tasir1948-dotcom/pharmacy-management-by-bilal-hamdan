@@ -1054,6 +1054,7 @@ function renderReports() {
       <tr>
         <th>Date</th>
         <th>Customer</th>
+        <th>Payment Mode</th>
         <th>Items</th>
         <th>Total</th>
         <th>Invoice</th>
