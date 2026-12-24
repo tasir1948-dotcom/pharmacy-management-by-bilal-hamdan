@@ -846,6 +846,7 @@ function renderPurchases() {
           <th>Quantity</th>
           <th>Expiry Date</th>
           <th>Supplier</th>
+          <th>Payment Mode</th>
           <th>Total cost</th>
         </tr>
       </thead>
