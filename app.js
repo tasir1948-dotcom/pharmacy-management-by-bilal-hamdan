@@ -1335,6 +1335,7 @@ if ($("invoiceSettingsForm")) loadInvoiceSettings();
   $("exportSales")?.addEventListener("click",exportSales);
   if($("todayLabel"))$("todayLabel").textContent=new Date().toLocaleDateString("en-PK",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
   if($("billDate"))$("billDate").textContent=new Date().toLocaleDateString("en-PK");
+  $("expenseForm")?.addEventListener("submit", saveExpense);
 }
 
 /* ================= LOGOUT / RENDER ================= */
