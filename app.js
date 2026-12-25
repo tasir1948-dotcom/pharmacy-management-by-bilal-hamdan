@@ -1615,8 +1615,15 @@ function addLogoutButton() {
   actions.appendChild(button);
 }
 function renderAll() {
-  renderDashboard(); renderInventory(); renderBillProducts(); renderCart();
-  renderPurchaseOptions(); renderPurchases(); renderReports();renderExpenses();
+  renderDashboard();
+  renderInventory();
+  renderBillProducts();
+  renderCart();
+  renderPurchaseOptions();
+  renderPurchases();
+  renderReports();
+  renderExpenses();
+  renderStaff();
 }
 
 /* ================= APP START ================= */
