@@ -878,11 +878,13 @@ function renderPurchases() {
 }
 /* ================= EXPENSE MANAGEMENT ================= */
 
-function saveExpense(event) {
+let editingExpenseId = "";
+
+async function saveExpense(event) {
   event.preventDefault();
 
   const expense = {
-    id: makeId(),
+    id: editingExpenseId || makeId(),
     title: $("expenseTitle").value.trim(),
     category: $("expenseCategory").value,
     amount: Number($("expenseAmount").value),
@@ -896,14 +898,60 @@ function saveExpense(event) {
     return;
   }
 
-  db.expenses.push(expense);
-  saveData();
+  const index = db.expenses.findIndex(e => e.id === editingExpenseId);
 
+  if (index >= 0) {
+    db.expenses[index] = expense;
+  } else {
+    db.expenses.push(expense);
+  }
+
+  await saveData();
+
+  editingExpenseId = "";
   $("expenseForm").reset();
   $("expenseDate").value = today();
+  $("expenseForm").querySelector('button[type="submit"]').textContent = "Save Expense";
 
   renderExpenses();
   toast("Expense saved successfully.");
+}
+
+function editExpense(id) {
+  const expense = db.expenses.find(e => e.id === id);
+  if (!expense) return;
+
+  editingExpenseId = id;
+
+  $("expenseTitle").value = expense.title || "";
+  $("expenseCategory").value = expense.category || "";
+  $("expenseAmount").value = expense.amount || "";
+  $("expenseDate").value = expense.date || "";
+  $("expensePaymentMode").value = expense.paymentMode || "Cash";
+  $("expenseNotes").value = expense.notes || "";
+
+  $("expenseForm").querySelector('button[type="submit"]').textContent = "Update Expense";
+
+  $("expenseForm").scrollIntoView({ behavior: "smooth" });
+}
+
+async function deleteExpense(id) {
+  const expense = db.expenses.find(e => e.id === id);
+  if (!expense) return;
+
+  if (!confirm(`Delete expense "${expense.title}"?`)) return;
+
+  db.expenses = db.expenses.filter(e => e.id !== id);
+
+  if (editingExpenseId === id) {
+    editingExpenseId = "";
+    $("expenseForm").reset();
+    $("expenseForm").querySelector('button[type="submit"]').textContent = "Save Expense";
+  }
+
+  await saveData();
+  renderExpenses();
+  toast("Expense deleted successfully.");
 }
 
 function renderExpenses() {
@@ -929,6 +977,7 @@ function renderExpenses() {
           <th>Amount</th>
           <th>Payment</th>
           <th>Notes</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -940,6 +989,10 @@ function renderExpenses() {
             <td>${money(expense.amount || 0)}</td>
             <td>${escapeHTML(expense.paymentMode || "")}</td>
             <td>${escapeHTML(expense.notes || "")}</td>
+            <td>
+              <button class="text-btn" data-expense-edit="${escapeHTML(expense.id)}">Edit</button>
+              <button class="text-btn" data-expense-delete="${escapeHTML(expense.id)}">Delete</button>
+            </td>
           </tr>
         `).join("")}
       </tbody>
