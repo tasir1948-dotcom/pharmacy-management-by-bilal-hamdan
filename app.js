@@ -1403,13 +1403,8 @@ $("expenseTable")?.addEventListener("click", event => {
     deleteExpense(String(del.getAttribute("data-expense-delete")));
   }
 });
-  if (del) {
-    deleteExpense(String(del.getAttribute("data-expense-delete")));
-  }
-});
 
 } // setupEvents ختم
-
 /* ================= LOGOUT / RENDER ================= */
 function addLogoutButton() {
   const actions=document.querySelector(".top-actions");
