@@ -64,7 +64,12 @@ let eventsReady = false;
 let saveQueue = Promise.resolve();
 let accessUnsubscribe = [];
 let authRun = 0;
-let db = { medicines: [], sales: [], purchases: [] };
+let db = {
+  medicines: [],
+  sales: [],
+  purchases: [],
+  expenses: []
+};
 let cart = [];
 let currentPage = "dashboard";
 let toastTimer;
