@@ -1389,6 +1389,13 @@ if ($("invoiceSettingsForm")) loadInvoiceSettings();
   if($("todayLabel"))$("todayLabel").textContent=new Date().toLocaleDateString("en-PK",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
   if($("billDate"))$("billDate").textContent=new Date().toLocaleDateString("en-PK");
   $("expenseForm")?.addEventListener("submit", saveExpense);
+  $("expenseTable")?.addEventListener("click", event => {
+  const edit = event.target.closest("[data-expense-edit]");
+  const del = event.target.closest("[data-expense-delete]");
+
+  if (edit) editExpense(edit.dataset.expenseEdit);
+  if (del) deleteExpense(del.dataset.expenseDelete);
+});
 }
 
 /* ================= LOGOUT / RENDER ================= */
