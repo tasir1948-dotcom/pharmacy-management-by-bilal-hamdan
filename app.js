@@ -1529,7 +1529,8 @@ function addLogoutButton() {
 }
 function renderAll() {
   renderDashboard(); renderInventory(); renderBillProducts(); renderCart();
-  renderPurchaseOptions(); renderPurchases(); renderReports();renderExpenses();renderStaff();
+  renderPurchaseOptions(); renderPurchases(); renderReports();renderExpenses();
+  renderStaff();
 }
 
 /* ================= APP START ================= */
