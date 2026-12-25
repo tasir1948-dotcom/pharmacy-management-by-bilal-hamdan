@@ -562,7 +562,15 @@ function go(page) {
   target.classList.add("active");
   document.querySelectorAll(".nav-link").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
   currentPage=page;
-  const titles={dashboard:"Dashboard",inventory:"Inventory",billing:"Sales & Billing",purchases:"Purchases",reports:"Reports",expenses:"Expenses"};
+  const titles={
+  dashboard:"Dashboard",
+  inventory:"Inventory",
+  billing:"Sales & Billing",
+  purchases:"Purchases",
+  reports:"Reports",
+  expenses:"Expenses",
+  staff:"Staff Management"
+};
   if($("pageTitle"))$("pageTitle").textContent=titles[page]||page;
   $("sidebar")?.classList.remove("open"); renderAll();
 }
