@@ -56,9 +56,6 @@
       <button class="nav-link" data-page="purchases"><span>＋</span> Purchases</button>
       <button class="nav-link" data-page="reports"><span>▥</span> Reports</button>
       <button class="nav-link" data-page="expenses"><span>💰</span> Expenses</button>
-      <button class="nav-link" data-page="staff">
-  <span>👥</span> Staff Management
-</button>
       <button class="nav-link" data-page="settings"><span>⚙</span> Invoice Settings</button>
     </nav>
     <div class="sidebar-bottom"><span class="status-dot"></span> Local demo workspace</div>
@@ -369,83 +366,6 @@
     </div>
     <div id="expenseTable" class="table-wrap"></div>
   </article>
-</section>
-    <section class="page" id="page-staff">
-
-  <div class="page-toolbar">
-    <div>
-      <h2>Staff Management</h2>
-      <p>Manage staff, salaries and attendance.</p>
-    </div>
-  </div>
-
-  <article class="panel form-panel">
-    <h3>Add / Edit Staff</h3>
-
-    <form id="staffForm" class="form-grid">
-
-      <input type="hidden" id="staffId">
-
-      <label>Staff Name
-        <input id="staffName" type="text"
-          required placeholder="Enter staff name">
-      </label>
-
-      <label>Mobile Number
-        <input id="staffPhone" type="tel"
-          placeholder="03XXXXXXXXX">
-      </label>
-
-      <label>Designation
-        <select id="staffDesignation" required>
-          <option value="">Select designation</option>
-          <option>Pharmacist</option>
-          <option>Cashier</option>
-          <option>Salesman</option>
-          <option>Manager</option>
-          <option>Other</option>
-        </select>
-      </label>
-
-      <label>Monthly Salary (Rs)
-        <input id="staffSalary" type="number"
-          min="0" step="0.01" required>
-      </label>
-
-      <label>Salary Advance (Rs)
-        <input id="staffAdvance" type="number"
-          min="0" step="0.01" value="0">
-      </label>
-
-      <div class="form-actions">
-        <button class="btn btn-primary" type="submit">
-          Save Staff
-        </button>
-      </div>
-
-    </form>
-  </article>
-
-  <article class="panel">
-    <div class="panel-heading">
-      <div>
-        <h3>Staff Attendance</h3>
-        <p>Mark today's staff attendance.</p>
-      </div>
-    </div>
-    <div id="staffAttendance"></div>
-  </article>
-
-  <article class="panel">
-    <div class="panel-heading">
-      <div>
-        <h3>Staff Records</h3>
-        <p>Staff details, salary and remaining amount.</p>
-      </div>
-    </div>
-    <div id="staffTable" class="table-wrap"></div>
-  </article>
-
 </section>
 <section class="page" id="page-settings">
   <div class="page-toolbar">
