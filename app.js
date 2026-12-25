@@ -68,7 +68,9 @@ let db = {
   medicines: [],
   sales: [],
   purchases: [],
-  expenses: []
+  expenses: [],
+  staff: [],
+  attendance: []
 };
 let cart = [];
 let currentPage = "dashboard";
