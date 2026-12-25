@@ -1382,6 +1382,7 @@ $("profitTo")?.addEventListener("change",renderReports);
   $("exportStockPDF")?.addEventListener("click",exportStockPDF);
 $("exportSalesPDF")?.addEventListener("click",exportSalesPDF);
 $("exportPurchasePDF")?.addEventListener("click",exportPurchasePDF);
+  $("exportExpensePDF")?.addEventListener("click", exportExpensePDF);
   $("exportProfitPDF")?.addEventListener("click",exportProfitPDF);
 if ($("invoiceSettingsForm")) loadInvoiceSettings();
   $("exportTop")?.addEventListener("click",exportData);
