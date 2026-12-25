@@ -68,8 +68,11 @@ let db = {
   medicines: [],
   sales: [],
   purchases: [],
-  expenses: []
+  expenses: [],
+  staff: [],
+  attendance: []
 };
+
 let cart = [];
 let currentPage = "dashboard";
 let toastTimer;
@@ -77,12 +80,15 @@ let toastTimer;
 function localDataKey() {
   return `${KEY}_${currentUser?.uid || "guest"}`;
 }
+
 function normalizeData(data) {
   return {
     medicines: Array.isArray(data?.medicines) ? data.medicines : [],
     sales: Array.isArray(data?.sales) ? data.sales : [],
     purchases: Array.isArray(data?.purchases) ? data.purchases : [],
     expenses: Array.isArray(data?.expenses) ? data.expenses : [],
+    staff: Array.isArray(data?.staff) ? data.staff : [],
+    attendance: Array.isArray(data?.attendance) ? data.attendance : [],
     settings: data?.settings && typeof data.settings === "object"
       ? data.settings
       : {}
