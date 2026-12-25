@@ -1462,7 +1462,7 @@ document.getElementById("statExpired")?.addEventListener("click", () => {
 document.getElementById("statUrgentExpiry")?.addEventListener("click", () => {
   openInventoryFilter("urgent");
 });
-  }
+  
 
 /* ================= AUTH LISTENER ================= */
 addAuthStyles();
