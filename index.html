@@ -300,6 +300,71 @@
 <!-- END PROFIT & LOSS REPORT -->
       <article class="panel"><div class="panel-heading"><div><h3>Sales history</h3><p>Saved transactions on this device</p></div></div><div id="salesTable" class="table-wrap"></div></article>
     </section>
+    <section class="page" id="page-expenses">
+  <div class="page-toolbar">
+    <div>
+      <h2>Expenses Management</h2>
+      <p>Record and manage your pharmacy expenses.</p>
+    </div>
+  </div>
+
+  <article class="panel form-panel">
+    <form id="expenseForm" class="form-grid">
+      <label>Expense Title
+        <input id="expenseTitle" type="text" required placeholder="e.g. Electricity Bill">
+      </label>
+
+      <label>Category
+        <select id="expenseCategory" required>
+          <option value="">Select Category</option>
+          <option>Rent</option>
+          <option>Electricity</option>
+          <option>Staff Salary</option>
+          <option>Transport</option>
+          <option>Internet</option>
+          <option>Maintenance</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>Amount (Rs)
+        <input id="expenseAmount" type="number" min="0.01" step="0.01" required>
+      </label>
+
+      <label>Date
+        <input id="expenseDate" type="date" required>
+      </label>
+
+      <label>Payment Mode
+        <select id="expensePaymentMode">
+          <option>Cash</option>
+          <option>EasyPaisa</option>
+          <option>JazzCash</option>
+          <option>Bank Transfer</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>Notes
+        <input id="expenseNotes" type="text" placeholder="Optional details">
+      </label>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Save Expense</button>
+      </div>
+    </form>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Expense History</h3>
+        <p>All recorded expenses</p>
+      </div>
+    </div>
+    <div id="expenseTable" class="table-wrap"></div>
+  </article>
+</section>
 <section class="page" id="page-settings">
   <div class="page-toolbar">
     <div>
