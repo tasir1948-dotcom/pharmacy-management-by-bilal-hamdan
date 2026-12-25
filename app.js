@@ -68,9 +68,7 @@ let db = {
   medicines: [],
   sales: [],
   purchases: [],
-  expenses: [],
-  staff: [],
-  attendance: []
+  expenses: []
 };
 let cart = [];
 let currentPage = "dashboard";
@@ -85,8 +83,6 @@ function normalizeData(data) {
     sales: Array.isArray(data?.sales) ? data.sales : [],
     purchases: Array.isArray(data?.purchases) ? data.purchases : [],
     expenses: Array.isArray(data?.expenses) ? data.expenses : [],
-    staff: Array.isArray(data?.staff) ? data.staff : [],
-attendance: Array.isArray(data?.attendance) ? data.attendance : [],
     settings: data?.settings && typeof data.settings === "object"
       ? data.settings
       : {}
@@ -561,7 +557,6 @@ function go(page) {
   document.querySelectorAll(".nav-link").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
   currentPage=page;
   const titles={dashboard:"Dashboard",inventory:"Inventory",billing:"Sales & Billing",purchases:"Purchases",reports:"Reports",expenses:"Expenses"};
-  staff: "Staff Management",
   if($("pageTitle"))$("pageTitle").textContent=titles[page]||page;
   $("sidebar")?.classList.remove("open"); renderAll();
 }
@@ -882,51 +877,6 @@ function renderPurchases() {
     </table>
   `:`<p class="empty-state">No purchases recorded yet.</p>`;
 }
-function renderExpenses() {
-  const table = $("expenseTable");
-  if (!table) return;
-
-  db.expenses = Array.isArray(db.expenses) ? db.expenses : [];
-
-  if (db.expenses.length === 0) {
-    table.innerHTML = "<p>No expenses recorded yet.</p>";
-    return;
-  }
-
-  table.innerHTML = `
-    <table>
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Title</th>
-          <th>Category</th>
-          <th>Amount</th>
-          <th>Payment</th>
-          <th>Notes</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${db.expenses.map(e => `
-          <tr>
-            <td>${escapeHTML(e.date)}</td>
-            <td>${escapeHTML(e.title)}</td>
-            <td>${escapeHTML(e.category)}</td>
-            <td>${money(e.amount)}</td>
-            <td>${escapeHTML(e.paymentMode)}</td>
-            <td>${escapeHTML(e.notes)}</td>
-            <td>
-              <button class="btn btn-light"
-                data-expense-edit="${escapeHTML(e.id)}">Edit</button>
-              <button class="btn btn-light"
-                data-expense-delete="${escapeHTML(e.id)}">Delete</button>
-            </td>
-          </tr>
-        `).join("")}
-      </tbody>
-    </table>
-  `;
-}
 /* ================= EXPENSE MANAGEMENT ================= */
 
 let editingExpenseId = "";
@@ -1005,61 +955,44 @@ async function deleteExpense(id) {
   toast("Expense deleted successfully.");
 }
 
-// ============ STAFF MANAGEMENT ============
+function renderExpenses() {
+  const container = $("expenseTable");
+  if (!container) return;
 
-function renderStaff() {
-  const table = document.getElementById("staffTable");
-  const attendanceBox = document.getElementById("staffAttendance");
+  const expenses = [...(db.expenses || [])].sort((a, b) =>
+    String(b.date).localeCompare(String(a.date))
+  );
 
-  if (!table || !attendanceBox) return;
-
-  const staff = db.staff || [];
-  const attendance = db.attendance || [];
-  const date = today();
-
-  if (!staff.length) {
-    table.innerHTML = "<p>No staff added yet.</p>";
-    attendanceBox.innerHTML = "<p>Add staff first.</p>";
+  if (!expenses.length) {
+    container.innerHTML = "<p>No expenses recorded yet.</p>";
     return;
   }
 
-  attendanceBox.innerHTML = staff.map(s => {
-    const record = attendance.find(a =>
-      a.staffId === s.id && a.date === date
-    );
-
-    return `
-      <div class="panel">
-        <b>${escapeHTML(s.name)}</b>
-        <span>${record ? escapeHTML(record.status) : "Not marked"}</span>
-        <button class="btn btn-primary"
-          data-attendance="${s.id}" data-status="Present">Present</button>
-        <button class="btn btn-light"
-          data-attendance="${s.id}" data-status="Absent">Absent</button>
-      </div>
-    `;
-  }).join("");
-
-  table.innerHTML = `
+  container.innerHTML = `
     <table>
       <thead>
         <tr>
-          <th>Name</th><th>Mobile</th><th>Designation</th>
-          <th>Salary</th><th>Advance</th><th>Remaining</th><th>Actions</th>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Payment</th>
+          <th>Notes</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
-        ${staff.map(s => `
+        ${expenses.map(expense => `
           <tr>
-            <td>${escapeHTML(s.name)}</td>
-            <td>${escapeHTML(s.phone)}</td>
-            <td>${escapeHTML(s.designation)}</td>
-            <td>${money(s.salary)}</td>
-            <td>${money(s.advance)}</td>
-            <td>${money(Number(s.salary) - Number(s.advance))}</td>
+            <td>${escapeHTML(expense.date || "")}</td>
+            <td>${escapeHTML(expense.title || "")}</td>
+            <td>${escapeHTML(expense.category || "")}</td>
+            <td>${money(expense.amount || 0)}</td>
+            <td>${escapeHTML(expense.paymentMode || "")}</td>
+            <td>${escapeHTML(expense.notes || "")}</td>
             <td>
-              <button class="btn btn-light" data-edit-staff="${s.id}">Edit</button>
-              <button class="btn btn-light" data-delete-staff="${s.id}">Delete</button>
+              <button class="text-btn" data-expense-edit="${escapeHTML(expense.id)}">Edit</button>
+              <button class="text-btn" data-expense-delete="${escapeHTML(expense.id)}">Delete</button>
             </td>
           </tr>
         `).join("")}
@@ -1067,96 +1000,6 @@ function renderStaff() {
     </table>
   `;
 }
-
-// Save Staff
-document.getElementById("staffForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const id = document.getElementById("staffId").value;
-
-  const person = {
-    id: id || makeId(),
-    name: document.getElementById("staffName").value.trim(),
-    phone: document.getElementById("staffPhone").value.trim(),
-    designation: document.getElementById("staffDesignation").value,
-    salary: Number(document.getElementById("staffSalary").value),
-    advance: Number(document.getElementById("staffAdvance").value || 0)
-  };
-
-  if (!person.name || person.salary < 0 || person.advance < 0) {
-    alert("Please enter valid staff details.");
-    return;
-  }
-
-  if (id) {
-    const index = db.staff.findIndex(s => s.id === id);
-    if (index !== -1) db.staff[index] = person;
-  } else {
-    db.staff.push(person);
-  }
-
-  saveData();
-  this.reset();
-  document.getElementById("staffId").value = "";
-  renderStaff();
-  toast("Staff saved successfully");
-});
-
-// Edit and Delete Staff
-document.addEventListener("click", function(e) {
-  const edit = e.target.closest("[data-edit-staff]");
-  const del = e.target.closest("[data-delete-staff]");
-
-  if (edit) {
-    const s = db.staff.find(x => x.id === edit.dataset.editStaff);
-    if (!s) return;
-
-    document.getElementById("staffId").value = s.id;
-    document.getElementById("staffName").value = s.name;
-    document.getElementById("staffPhone").value = s.phone;
-    document.getElementById("staffDesignation").value = s.designation;
-    document.getElementById("staffSalary").value = s.salary;
-    document.getElementById("staffAdvance").value = s.advance;
-
-    document.getElementById("staffForm").scrollIntoView({behavior:"smooth"});
-  }
-
-  if (del) {
-    const id = del.dataset.deleteStaff;
-    if (!confirm("Delete this staff member?")) return;
-
-    db.staff = db.staff.filter(s => s.id !== id);
-    db.attendance = db.attendance.filter(a => a.staffId !== id);
-    saveData();
-    renderStaff();
-    toast("Staff deleted");
-  }
-});
-
-// Mark Attendance
-document.addEventListener("click", function(e) {
-  const btn = e.target.closest("[data-attendance]");
-  if (!btn) return;
-
-  const staffId = btn.dataset.attendance;
-  const status = btn.dataset.status;
-  const date = today();
-
-  const existing = db.attendance.find(a =>
-    a.staffId === staffId && a.date === date
-  );
-
-  if (existing) {
-    existing.status = status;
-  } else {
-    db.attendance.push({staffId, date, status});
-  }
-
-  saveData();
-  renderStaff();
-});
-
-// ============ END STAFF MANAGEMENT ============
 
  /* ================= PRINT INVOICE ================= */
 function printInvoice(saleId) {
@@ -1575,7 +1418,6 @@ function addLogoutButton() {
 function renderAll() {
   renderDashboard(); renderInventory(); renderBillProducts(); renderCart();
   renderPurchaseOptions(); renderPurchases(); renderReports();renderExpenses();
-  renderStaff();
 }
 
 /* ================= APP START ================= */
@@ -1815,4 +1657,3 @@ function exportExpensePDF() {
     total
   );
 }
-
