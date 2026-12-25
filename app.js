@@ -85,6 +85,8 @@ function normalizeData(data) {
     sales: Array.isArray(data?.sales) ? data.sales : [],
     purchases: Array.isArray(data?.purchases) ? data.purchases : [],
     expenses: Array.isArray(data?.expenses) ? data.expenses : [],
+    staff: Array.isArray(data?.staff) ? data.staff : [],
+attendance: Array.isArray(data?.attendance) ? data.attendance : [],
     settings: data?.settings && typeof data.settings === "object"
       ? data.settings
       : {}
