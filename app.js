@@ -1622,4 +1622,36 @@ function exportPurchasePDF() {
     total
   );
 }
+  /* ================= EXPENSE PDF ================= */
+
+function exportExpensePDF() {
+  const expenses = db.expenses || [];
+
+  if (!expenses.length) {
+    toast("No expenses available for PDF.");
+    return;
+  }
+
+  const rows = expenses.map(e => [
+    e.date || "",
+    e.title || "",
+    e.category || "",
+    Number(e.amount || 0),
+    e.paymentMode || "",
+    e.notes || ""
+  ]);
+
+  const total = expenses.reduce(
+    (sum, e) => sum + Number(e.amount || 0),
+    0
+  );
+
+  createProfessionalPDF(
+    "Expense Report",
+    ["Date", "Title", "Category", "Amount (Rs)", "Payment", "Notes"],
+    rows,
+    "pharmadesk-expenses.pdf",
+    total
+  );
+}
 
