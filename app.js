@@ -1006,6 +1006,74 @@ function renderExpenses() {
     </table>
   `;
 }
+let editingStaffId = "";
+
+async function saveStaff(event) {
+  event.preventDefault();
+
+  const staff = {
+    id: editingStaffId || makeId(),
+    name: $("staffName").value.trim(),
+    phone: $("staffPhone").value.trim(),
+    designation: $("staffDesignation").value.trim(),
+    salary: Number($("staffSalary").value),
+    advance: Number($("staffAdvance").value || 0)
+  };
+
+  if (!staff.name) {
+    toast("Please enter staff name.");
+    return;
+  }
+
+  if (editingStaffId) {
+    const index = db.staff.findIndex(item => item.id === editingStaffId);
+    if (index !== -1) db.staff[index] = staff;
+  } else {
+    db.staff.push(staff);
+  }
+
+  await saveData();
+
+  editingStaffId = "";
+  $("staffForm").reset();
+  $("staffId").value = "";
+
+  const button = $("staffForm").querySelector('button[type="submit"]');
+  if (button) button.textContent = "Save Staff";
+
+  renderStaff();
+  toast("Staff saved successfully.");
+}
+
+function editStaff(id) {
+  const staff = db.staff.find(item => item.id === id);
+  if (!staff) return;
+
+  editingStaffId = id;
+
+  $("staffId").value = staff.id;
+  $("staffName").value = staff.name || "";
+  $("staffPhone").value = staff.phone || "";
+  $("staffDesignation").value = staff.designation || "";
+  $("staffSalary").value = staff.salary || 0;
+  $("staffAdvance").value = staff.advance || 0;
+
+  const button = $("staffForm").querySelector('button[type="submit"]');
+  if (button) button.textContent = "Update Staff";
+
+  $("staffForm").scrollIntoView({ behavior: "smooth" });
+}
+
+async function deleteStaff(id) {
+  if (!confirm("Are you sure you want to delete this staff member?")) return;
+
+  db.staff = db.staff.filter(item => item.id !== id);
+  db.attendance = db.attendance.filter(item => item.staffId !== id);
+
+  await saveData();
+  renderStaff();
+  toast("Staff deleted successfully.");
+}
 
  /* ================= PRINT INVOICE ================= */
 function printInvoice(saleId) {
