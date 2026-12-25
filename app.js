@@ -1074,6 +1074,106 @@ async function deleteStaff(id) {
   renderStaff();
   toast("Staff deleted successfully.");
 }
+function renderStaff() {
+  const container = $("staffTable");
+  const attendanceBox = $("staffAttendance");
+
+  if (!container || !attendanceBox) return;
+
+  if (!db.staff.length) {
+    container.innerHTML = "<p>No staff records yet.</p>";
+    attendanceBox.innerHTML = "<p>Add staff to mark attendance.</p>";
+    return;
+  }
+
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Designation</th>
+          <th>Monthly Salary</th>
+          <th>Advance</th>
+          <th>Remaining Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${db.staff.map(staff => `
+          <tr>
+            <td>${escapeHTML(staff.name)}</td>
+            <td>${escapeHTML(staff.phone || "")}</td>
+            <td>${escapeHTML(staff.designation || "")}</td>
+            <td>${money(staff.salary)}</td>
+            <td>${money(staff.advance)}</td>
+            <td>${money(staff.salary - staff.advance)}</td>
+            <td>
+              <button class="text-btn" data-staff-edit="${escapeHTML(staff.id)}">Edit</button>
+              <button class="text-btn" data-staff-delete="${escapeHTML(staff.id)}">Delete</button>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+
+  const date = today();
+
+  attendanceBox.innerHTML = `
+    <h3>Attendance: ${date}</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Staff Name</th>
+          <th>Attendance</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${db.staff.map(staff => {
+          const record = db.attendance.find(a =>
+            a.staffId === staff.id && a.date === date
+          );
+
+          return `
+            <tr>
+              <td>${escapeHTML(staff.name)}</td>
+              <td>${record ? record.status : "Not Marked"}</td>
+              <td>
+                <button class="text-btn" data-attendance-id="${escapeHTML(staff.id)}" data-attendance-status="Present">Present</button>
+                <button class="text-btn" data-attendance-id="${escapeHTML(staff.id)}" data-attendance-status="Absent">Absent</button>
+              </td>
+            </tr>
+          `;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+async function markStaffAttendance(staffId, status) {
+  const date = today();
+
+  const existing = db.attendance.find(a =>
+    a.staffId === staffId && a.date === date
+  );
+
+  if (existing) {
+    existing.status = status;
+  } else {
+    db.attendance.push({
+      id: makeId(),
+      staffId,
+      date,
+      status
+    });
+  }
+
+  await saveData();
+  renderStaff();
+  toast("Attendance saved successfully.");
+}
 
  /* ================= PRINT INVOICE ================= */
 function printInvoice(saleId) {
