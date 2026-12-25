@@ -1578,6 +1578,31 @@ $("expenseTable")?.addEventListener("click", event => {
     deleteExpense(String(del.getAttribute("data-expense-delete")));
   }
 });
+  $("staffForm")?.addEventListener("submit", saveStaff);
+
+$("staffTable")?.addEventListener("click", event => {
+  const edit = event.target.closest("button[data-staff-edit]");
+  const del = event.target.closest("button[data-staff-delete]");
+
+  if (edit) {
+    editStaff(String(edit.getAttribute("data-staff-edit")));
+    return;
+  }
+
+  if (del) {
+    deleteStaff(String(del.getAttribute("data-staff-delete")));
+  }
+});
+
+$("staffAttendance")?.addEventListener("click", event => {
+  const button = event.target.closest("button[data-attendance-id]");
+  if (!button) return;
+
+  markStaffAttendance(
+    String(button.getAttribute("data-attendance-id")),
+    String(button.getAttribute("data-attendance-status"))
+  );
+});
 
 } // setupEvents ختم
 /* ================= LOGOUT / RENDER ================= */
