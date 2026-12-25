@@ -876,6 +876,76 @@ function renderPurchases() {
     </table>
   `:`<p class="empty-state">No purchases recorded yet.</p>`;
 }
+/* ================= EXPENSE MANAGEMENT ================= */
+
+function saveExpense(event) {
+  event.preventDefault();
+
+  const expense = {
+    id: makeId(),
+    title: $("expenseTitle").value.trim(),
+    category: $("expenseCategory").value,
+    amount: Number($("expenseAmount").value),
+    date: $("expenseDate").value,
+    paymentMode: $("expensePaymentMode").value,
+    notes: $("expenseNotes").value.trim()
+  };
+
+  if (!expense.title || !expense.category || expense.amount <= 0 || !expense.date) {
+    toast("Please enter valid expense details.");
+    return;
+  }
+
+  db.expenses.push(expense);
+  saveData();
+
+  $("expenseForm").reset();
+  $("expenseDate").value = today();
+
+  renderExpenses();
+  toast("Expense saved successfully.");
+}
+
+function renderExpenses() {
+  const container = $("expenseTable");
+  if (!container) return;
+
+  const expenses = [...(db.expenses || [])].sort((a, b) =>
+    String(b.date).localeCompare(String(a.date))
+  );
+
+  if (!expenses.length) {
+    container.innerHTML = "<p>No expenses recorded yet.</p>";
+    return;
+  }
+
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Payment</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${expenses.map(expense => `
+          <tr>
+            <td>${escapeHTML(expense.date || "")}</td>
+            <td>${escapeHTML(expense.title || "")}</td>
+            <td>${escapeHTML(expense.category || "")}</td>
+            <td>${money(expense.amount || 0)}</td>
+            <td>${escapeHTML(expense.paymentMode || "")}</td>
+            <td>${escapeHTML(expense.notes || "")}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
 
  /* ================= PRINT INVOICE ================= */
 function printInvoice(saleId) {
