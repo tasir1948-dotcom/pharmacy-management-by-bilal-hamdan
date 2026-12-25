@@ -1389,14 +1389,19 @@ if ($("invoiceSettingsForm")) loadInvoiceSettings();
   if($("todayLabel"))$("todayLabel").textContent=new Date().toLocaleDateString("en-PK",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
   if($("billDate"))$("billDate").textContent=new Date().toLocaleDateString("en-PK");
   $("expenseForm")?.addEventListener("submit", saveExpense);
-  $("expenseTable")?.addEventListener("click", event => {
-  const edit = event.target.closest("[data-expense-edit]");
-  const del = event.target.closest("[data-expense-delete]");
+$("expenseTable")?.addEventListener("click", event => {
+  const edit = event.target.closest("button[data-expense-edit]");
+  const del = event.target.closest("button[data-expense-delete]");
 
-  if (edit) editExpense(edit.dataset.expenseEdit);
-  if (del) deleteExpense(del.dataset.expenseDelete);
+  if (edit) {
+    editExpense(String(edit.getAttribute("data-expense-edit")));
+    return;
+  }
+
+  if (del) {
+    deleteExpense(String(del.getAttribute("data-expense-delete")));
+  }
 });
-}
 
 /* ================= LOGOUT / RENDER ================= */
 function addLogoutButton() {
