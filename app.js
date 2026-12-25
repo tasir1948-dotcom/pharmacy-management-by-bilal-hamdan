@@ -882,6 +882,51 @@ function renderPurchases() {
     </table>
   `:`<p class="empty-state">No purchases recorded yet.</p>`;
 }
+function renderExpenses() {
+  const table = $("expenseTable");
+  if (!table) return;
+
+  db.expenses = Array.isArray(db.expenses) ? db.expenses : [];
+
+  if (db.expenses.length === 0) {
+    table.innerHTML = "<p>No expenses recorded yet.</p>";
+    return;
+  }
+
+  table.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Payment</th>
+          <th>Notes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${db.expenses.map(e => `
+          <tr>
+            <td>${escapeHTML(e.date)}</td>
+            <td>${escapeHTML(e.title)}</td>
+            <td>${escapeHTML(e.category)}</td>
+            <td>${money(e.amount)}</td>
+            <td>${escapeHTML(e.paymentMode)}</td>
+            <td>${escapeHTML(e.notes)}</td>
+            <td>
+              <button class="btn btn-light"
+                data-expense-edit="${escapeHTML(e.id)}">Edit</button>
+              <button class="btn btn-light"
+                data-expense-delete="${escapeHTML(e.id)}">Delete</button>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
 /* ================= EXPENSE MANAGEMENT ================= */
 
 let editingExpenseId = "";
