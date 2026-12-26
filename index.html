@@ -446,6 +446,73 @@
   </article>
 
 </section>
+    <section class="page" id="page-customers">
+
+  <div class="page-toolbar">
+    <div>
+      <h2>Customer Management</h2>
+      <p>Manage pharmacy customers and their balances.</p>
+    </div>
+  </div>
+
+  <article class="panel form-panel">
+    <form id="customerForm" class="form-grid">
+
+      <input type="hidden" id="customerId">
+
+      <label>Customer Name
+        <input id="customerFullName" type="text" required placeholder="Enter customer name">
+      </label>
+
+      <label>Phone Number
+        <input id="customerPhone" type="tel" placeholder="03XXXXXXXXX">
+      </label>
+
+      <label>Address
+        <input id="customerAddress" type="text" placeholder="Customer address">
+      </label>
+
+      <label>Notes
+        <input id="customerNotes" type="text" placeholder="Optional notes">
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          Save Customer
+        </button>
+      </div>
+
+    </form>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Customer Records</h3>
+        <p>All registered pharmacy customers.</p>
+      </div>
+    </div>
+
+    <input id="customerSearch" class="search full"
+      placeholder="Search customer by name or phone...">
+
+    <div id="customerTable" class="table-wrap"></div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Customer Ledger</h3>
+        <p>Customer purchases, payments and remaining balance.</p>
+      </div>
+    </div>
+
+    <div id="customerLedger" class="table-wrap">
+      Select a customer to view ledger.
+    </div>
+  </article>
+
+</section>
 <section class="page" id="page-settings">
   <div class="page-toolbar">
     <div>
