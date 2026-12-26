@@ -569,8 +569,7 @@ function go(page) {
   purchases:"Purchases",
   reports:"Reports",
   expenses:"Expenses",
-  staff:"Staff Management",
-customers:"Customer Management"
+  staff:"Staff Management"
 };
   if($("pageTitle"))$("pageTitle").textContent=titles[page]||page;
   $("sidebar")?.classList.remove("open"); renderAll();
@@ -780,96 +779,51 @@ function changeCartQty(id,amount) {
   renderCart();
 }
 async function completeSale() {
-  if (!cart.length) {
+  if(!cart.length){
     toast("Please add items to the bill.");
     return;
   }
 
-  for (const item of cart) {
-    const m = db.medicines.find(x => x.id === item.id);
-
-    if (!m || Number(m.qty) < item.qty || isExpired(m)) {
+  for(const item of cart){
+    const m=db.medicines.find(x=>x.id===item.id);
+    if(!m||Number(m.qty)<item.qty||isExpired(m)){
       toast(`Stock problem: ${item.name}`);
       return;
     }
   }
 
-  const items = cart.map(i => {
-    const m = db.medicines.find(x => x.id === i.id);
-    const cost = Number(m.cost || 0);
+  const items=cart.map(i=>{
+    const m=db.medicines.find(x=>x.id===i.id);
+    const cost=Number(m.cost||0);
 
     return {
       ...i,
       cost,
-      subtotal: i.price * i.qty,
-      totalCost: cost * i.qty,
-      profit: (Number(i.price) - cost) * i.qty
+      subtotal:i.price*i.qty,
+      totalCost:cost*i.qty,
+      profit:(Number(i.price)-cost)*i.qty
     };
   });
 
-  const total = items.reduce((n, i) => n + i.subtotal, 0);
-  const paymentMode = $("salePaymentMode").value;
-  const paidInput = $("salePaidAmount")?.value.trim();
-const paid = paidInput === ""
-  ? (paymentMode === "Credit" ? 0 : total)
-  : Number(paidInput);
+  const total=items.reduce((n,i)=>n+i.subtotal,0);
+  const paymentMode=$("salePaymentMode").value;
 
-  if (!Number.isFinite(paid) || paid < 0) {
-    toast("Please enter a valid paid amount.");
-    return;
+  for(const item of cart){
+    const m=db.medicines.find(x=>x.id===item.id);
+    m.qty=Number(m.qty)-item.qty;
   }
-
-  if (paid > total) {
-    toast("Paid amount cannot be greater than total.");
-    return;
-  }
-
-  const customerName =
-    $("customerName")?.value.trim() || "Walk-in";
-
-  const remaining = total - paid;
-
-  if (remaining > 0 && customerName === "Walk-in") {
-    toast("Please enter customer name for unpaid balance.");
-    return;
-  }
-
-  const customer = Array.isArray(db.customers)
-    ? db.customers.find(c =>
-        (c.name || "").trim().toLowerCase() ===
-        customerName.trim().toLowerCase()
-      )
-    : null;
-
-  for (const item of cart) {
-    const m = db.medicines.find(x => x.id === item.id);
-    m.qty = Number(m.qty) - item.qty;
-  }
-
-  const saleId = makeId();
 
   db.sales.push({
-    id: saleId,
-    date: today(),
-    customer: customerName,
-    customerId: customer?.id || "",
+    id:makeId(),
+    date:today(),
+    customer:$("customerName")?.value.trim()||"Walk-in",
     paymentMode,
     items,
-    total,
-    paid,
-    remaining,
-    payments: paid > 0 ? [{
-      id: makeId(),
-      amount: paid,
-      date: today(),
-      mode: paymentMode
-    }] : []
+    total
   });
 
-  cart = [];
-
-  if ($("customerName")) $("customerName").value = "";
-  if ($("salePaidAmount")) $("salePaidAmount").value = "0";
+  cart=[];
+  if($("customerName"))$("customerName").value="";
 
   await saveData();
   renderAll();
@@ -1228,300 +1182,7 @@ async function markStaffAttendance(staffId, status) {
   renderStaff();
   toast("Attendance saved successfully.");
 }
-let editingCustomerId = "";
 
-async function saveCustomer(event) {
-  event.preventDefault();
-
-  const customer = {
-    id: editingCustomerId || makeId(),
-    name: $("customerFullName").value.trim(),
-    phone: $("customerPhone").value.trim(),
-    address: $("customerAddress").value.trim(),
-    notes: $("customerNotes").value.trim()
-  };
-
-  if (!customer.name) {
-    toast("Please enter customer name.");
-    return;
-  }
-
-  if (!Array.isArray(db.customers)) {
-    db.customers = [];
-  }
-
-  if (editingCustomerId) {
-    const index = db.customers.findIndex(
-      item => item.id === editingCustomerId
-    );
-    if (index !== -1) db.customers[index] = customer;
-  } else {
-    db.customers.push(customer);
-  }
-
-  await saveData();
-
-  editingCustomerId = "";
-  $("customerForm").reset();
-  $("customerId").value = "";
-
-  const button = $("customerForm").querySelector('button[type="submit"]');
-  if (button) button.textContent = "Save Customer";
-
-  function renderAll() {
-  renderDashboard();
-  renderInventory();
-  renderBillProducts();
-  renderCart();
-  renderPurchaseOptions();
-  renderPurchases();
-  renderReports();
-  renderExpenses();
-  renderStaff();
-  renderCustomers();
-}
-  toast("Customer saved successfully.");
-}
-
-function editCustomer(id) {
-  const customer = db.customers.find(item => item.id === id);
-  if (!customer) return;
-
-  editingCustomerId = id;
-
-  $("customerId").value = customer.id;
-  $("customerFullName").value = customer.name || "";
-  $("customerPhone").value = customer.phone || "";
-  $("customerAddress").value = customer.address || "";
-  $("customerNotes").value = customer.notes || "";
-
-  const button = $("customerForm").querySelector('button[type="submit"]');
-  if (button) button.textContent = "Update Customer";
-
-  $("customerForm").scrollIntoView({ behavior: "smooth" });
-}
-
-async function deleteCustomer(id) {
-  if (!confirm("Are you sure you want to delete this customer?")) return;
-
-  db.customers = db.customers.filter(item => item.id !== id);
-
-  await saveData();
-  renderCustomers();
-  $("customerLedger").innerHTML = "Select a customer to view ledger.";
-
-  toast("Customer deleted successfully.");
-}
-
-function renderCustomers() {
-  const container = $("customerTable");
-  if (!container) return;
-
-  if (!Array.isArray(db.customers)) db.customers = [];
-
-  const search = ($("customerSearch")?.value || "").toLowerCase();
-
-  const customers = db.customers.filter(customer =>
-    (customer.name || "").toLowerCase().includes(search) ||
-    (customer.phone || "").toLowerCase().includes(search)
-  );
-
-  if (!customers.length) {
-    container.innerHTML = "<p>No customers found.</p>";
-    return;
-  }
-
-  container.innerHTML = `
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Phone</th>
-          <th>Address</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${customers.map(customer => `
-          <tr>
-            <td>${escapeHTML(customer.name)}</td>
-            <td>${escapeHTML(customer.phone || "")}</td>
-            <td>${escapeHTML(customer.address || "")}</td>
-            <td>
-              <button class="text-btn" data-customer-edit="${escapeHTML(customer.id)}">Edit</button>
-              <button class="text-btn" data-customer-delete="${escapeHTML(customer.id)}">Delete</button>
-              <button class="text-btn" data-customer-ledger="${escapeHTML(customer.id)}">Ledger</button>
-            </td>
-          </tr>
-        `).join("")}
-      </tbody>
-    </table>
-  `;
-}
-
-function renderCustomerLedger(customerId) {
-  const box = $("customerLedger");
-  if (!box) return;
-
-  const customer = db.customers.find(c => c.id === customerId);
-  if (!customer) {
-    box.innerHTML = "Customer not found.";
-    return;
-  }
-
-  const sales = (db.sales || []).filter(sale =>
-    sale.customerId
-      ? sale.customerId === customerId
-      : (sale.customer || "").trim().toLowerCase() ===
-        (customer.name || "").trim().toLowerCase()
-  );
-
-  let total = 0;
-  let paid = 0;
-  let remaining = 0;
-
-  sales.forEach(sale => {
-    const saleTotal = Number(sale.total || 0);
-    const salePaid = sale.paid !== undefined
-      ? Number(sale.paid)
-      : (sale.paymentMode === "Credit" ? 0 : saleTotal);
-
-    total += saleTotal;
-    paid += salePaid;
-    remaining += Math.max(0, saleTotal - salePaid);
-  });
-
-  box.innerHTML = `
-    <h3>${escapeHTML(customer.name)}</h3>
-    <p>Phone: ${escapeHTML(customer.phone || "-")}</p>
-
-    <div class="stats-grid">
-      <article class="stat-card">
-        <span>Total Purchase</span>
-        <strong>${money(total)}</strong>
-      </article>
-      <article class="stat-card">
-        <span>Total Paid</span>
-        <strong>${money(paid)}</strong>
-      </article>
-      <article class="stat-card">
-        <span>Remaining Balance</span>
-        <strong>${money(remaining)}</strong>
-      </article>
-    </div>
-
-    <h3>Payment History & Sales</h3>
-
-    ${sales.length ? `
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Total</th>
-            <th>Paid</th>
-            <th>Remaining</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${sales.map(sale => {
-            const salePaid = sale.paid !== undefined
-              ? Number(sale.paid)
-              : (sale.paymentMode === "Credit" ? 0 : Number(sale.total || 0));
-
-            return `
-              <tr>
-                <td>${escapeHTML(sale.date || "")}</td>
-                <td>${money(sale.total)}</td>
-                <td>${money(salePaid)}</td>
-                <td>${money(Math.max(0, Number(sale.total || 0) - salePaid))}</td>
-              </tr>
-            `;
-          }).join("")}
-        </tbody>
-      </table>
-    ` : "<p>No sales recorded for this customer.</p>"}
-
-    ${remaining > 0 ? `
-      <h3>Receive Payment</h3>
-      <label>Amount Received (Rs)
-        <input id="customerPaymentAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount">
-      </label>
-      <label>Payment Mode
-        <select id="customerPaymentMode">
-          <option value="Cash">Cash</option>
-          <option value="EasyPaisa">EasyPaisa</option>
-          <option value="JazzCash">JazzCash</option>
-          <option value="Bank Transfer">Bank Transfer</option>
-          <option value="Other">Other</option>
-        </select>
-      </label>
-      <button class="btn btn-primary" data-receive-customer-payment="${escapeHTML(customerId)}">
-        Receive Payment
-      </button>
-    ` : "<p>No remaining balance.</p>"}
-  `;
-}
-
-async function receiveCustomerPayment(customerId) {
-  const amount = Number($("customerPaymentAmount")?.value || 0);
-  const mode = $("customerPaymentMode")?.value || "Cash";
-
-  if (!Number.isFinite(amount) || amount <= 0) {
-    toast("Enter a valid payment amount.");
-    return;
-  }
-
-  const customer = db.customers.find(c => c.id === customerId);
-  if (!customer) return;
-
-  const sales = (db.sales || [])
-    .filter(sale =>
-      sale.customerId
-        ? sale.customerId === customerId
-        : (sale.customer || "").trim().toLowerCase() ===
-          (customer.name || "").trim().toLowerCase()
-    )
-    .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-
-  let remainingPayment = amount;
-
-  for (const sale of sales) {
-    const saleTotal = Number(sale.total || 0);
-    const salePaid = sale.paid !== undefined
-      ? Number(sale.paid)
-      : (sale.paymentMode === "Credit" ? 0 : saleTotal);
-
-    const due = Math.max(0, saleTotal - salePaid);
-    if (due <= 0) continue;
-
-    const allocation = Math.min(due, remainingPayment);
-
-    if (!Array.isArray(sale.payments)) sale.payments = [];
-
-    sale.payments.push({
-      id: makeId(),
-      amount: allocation,
-      date: today(),
-      mode
-    });
-
-    sale.paid = salePaid + allocation;
-    sale.remaining = Math.max(0, saleTotal - sale.paid);
-
-    remainingPayment -= allocation;
-
-    if (remainingPayment <= 0) break;
-  }
-
-  if (remainingPayment > 0) {
-    toast("Payment exceeds customer balance.");
-    return;
-  }
-
-  await saveData();
-  renderCustomerLedger(customerId);
-  toast("Customer payment saved successfully.");
-}
  /* ================= PRINT INVOICE ================= */
 function printInvoice(saleId) {
   const sale = db.sales.find(s => s.id === saleId);
@@ -1950,54 +1611,7 @@ $("staffAttendance")?.addEventListener("click", event => {
     String(button.getAttribute("data-attendance-status"))
   );
 });
-// Customer Management Events
 
-$("customerForm")?.addEventListener("submit", saveCustomer);
-
-$("customerTable")?.addEventListener("click", event => {
-  const edit = event.target.closest("button[data-customer-edit]");
-  const del = event.target.closest("button[data-customer-delete]");
-  const ledger = event.target.closest("button[data-customer-ledger]");
-
-  if (edit) {
-    editCustomer(String(edit.getAttribute("data-customer-edit")));
-    return;
-  }
-
-  if (del) {
-    deleteCustomer(String(del.getAttribute("data-customer-delete")));
-    return;
-  }
-
-  if (ledger) {
-    renderCustomerLedger(
-      String(ledger.getAttribute("data-customer-ledger"))
-    );
-  }
-});
-
-$("customerLedger")?.addEventListener("click", event => {
-  const payment = event.target.closest("button[data-receive-customer-payment]");
-  if (!payment) return;
-
-  receiveCustomerPayment(
-    String(payment.getAttribute("data-receive-customer-payment"))
-  );
-});
-
-$("customerSearch")?.addEventListener("input", renderCustomers);
-  if (edit) {
-    editCustomer(String(edit.getAttribute("data-customer-edit")));
-    return;
-  }
-
-  if (del) {
-    deleteCustomer(String(del.getAttribute("data-customer-delete")));
-    return;
-  }
-});
-
-$("customerSearch")?.addEventListener("input", renderCustomers);
 } // setupEvents ختم
 /* ================= LOGOUT / RENDER ================= */
 function addLogoutButton() {
