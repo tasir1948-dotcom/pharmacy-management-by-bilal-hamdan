@@ -1718,6 +1718,75 @@ function updateReturnAmount() {
     $("returnAmount").value = money(amount);
   }
 }
+/* ================= PROCESS SALES RETURN ================= */
+
+async function processSalesReturn(event) {
+  event.preventDefault();
+
+  const saleId = $("returnSaleSelect")?.value;
+  const medicineId = $("returnMedicineSelect")?.value;
+  const qty = Number($("returnQty")?.value || 0);
+
+  const sale = db.sales.find(s => s.id === saleId);
+
+  if (!sale) {
+    toast("Please select a valid invoice.");
+    return;
+  }
+
+  const item = (sale.items || []).find(i => i.id === medicineId);
+
+  if (!item) {
+    toast("Medicine not found in this invoice.");
+    return;
+  }
+
+  const soldQty = Number(item.qty || 0);
+  const alreadyReturned = getReturnedQty(saleId, medicineId);
+  const remaining = soldQty - alreadyReturned;
+
+  if (!Number.isInteger(qty) || qty <= 0 || qty > remaining) {
+    toast(`Invalid quantity. Remaining quantity: ${remaining}`);
+    return;
+  }
+
+  const medicine = db.medicines.find(m => m.id === medicineId);
+
+  if (!medicine) {
+    toast("This medicine is not available in inventory.");
+    return;
+  }
+
+  const price = Number(item.price || 0);
+  const amount = price * qty;
+
+  const returnRecord = {
+    id: makeId(),
+    saleId: sale.id,
+    medicineId: item.id,
+    medicineName: item.name,
+    customer: sale.customer || "Walk-in",
+    date: today(),
+    qty,
+    price,
+    cost: Number(item.cost || 0),
+    amount
+  };
+
+  medicine.qty = Number(medicine.qty || 0) + qty;
+
+  db.salesReturns = db.salesReturns || [];
+  db.salesReturns.push(returnRecord);
+
+  await saveData();
+
+  $("salesReturnForm")?.reset();
+
+  renderAll();
+  updateReturnMedicines();
+
+  toast("Sales return completed successfully.");
+}
 function renderSalesReturns() {
 
   const saleSelect = $("returnSaleSelect");
