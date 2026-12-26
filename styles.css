@@ -462,3 +462,72 @@
     min-height: 49px;
   }
 }
+/* PHARMADESK WHITE + BLUE BUTTON THEME */
+
+#sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e5eaf2;
+}
+
+#sidebar .brand strong {
+  color: #102b57;
+}
+
+#sidebar .brand small {
+  color: #64748b;
+}
+
+#sidebar .brand-mark {
+  background: #edf3ff;
+  color: #102b57;
+}
+
+#sidebar nav {
+  gap: 10px;
+}
+
+#sidebar .nav-link {
+  background: #102b57;
+  color: #ffffff;
+  border: 1px solid #102b57;
+  border-radius: 11px;
+  min-height: 50px;
+  padding: 13px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 14px;
+  transition: all .2s ease;
+}
+
+#sidebar .nav-link span {
+  color: #ffffff;
+  font-size: 20px;
+  width: 25px;
+  min-width: 25px;
+}
+
+#sidebar .nav-link:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+#sidebar .nav-link.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 5px 15px rgba(37,99,235,.25);
+}
+
+#sidebar .nav-link.active span {
+  color: #ffffff;
+}
+
+#sidebar .sidebar-bottom {
+  color: #64748b;
+  border-top: 1px solid #e5eaf2;
+}
+
+#sidebar .status-dot {
+  background: #16a34a;
+}
