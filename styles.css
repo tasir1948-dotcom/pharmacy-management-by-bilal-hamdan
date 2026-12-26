@@ -103,3 +103,14 @@
 .clickable-stat:hover {
   text-decoration: underline;
 }
+/* PharmaDesk Sidebar Scrolling Fix */
+#sidebar {
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 25px;
+}
+
+#sidebar nav {
+  padding-bottom: 20px;
+}
