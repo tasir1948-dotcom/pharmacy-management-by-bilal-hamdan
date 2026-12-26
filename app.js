@@ -1182,6 +1182,127 @@ async function markStaffAttendance(staffId, status) {
   renderStaff();
   toast("Attendance saved successfully.");
 }
+let editingCustomerId = "";
+
+async function saveCustomer(event) {
+  event.preventDefault();
+
+  const customer = {
+    id: editingCustomerId || makeId(),
+    name: $("customerFullName").value.trim(),
+    phone: $("customerPhone").value.trim(),
+    address: $("customerAddress").value.trim(),
+    notes: $("customerNotes").value.trim()
+  };
+
+  if (!customer.name) {
+    toast("Please enter customer name.");
+    return;
+  }
+
+  if (!Array.isArray(db.customers)) {
+    db.customers = [];
+  }
+
+  if (editingCustomerId) {
+    const index = db.customers.findIndex(
+      item => item.id === editingCustomerId
+    );
+    if (index !== -1) db.customers[index] = customer;
+  } else {
+    db.customers.push(customer);
+  }
+
+  await saveData();
+
+  editingCustomerId = "";
+  $("customerForm").reset();
+  $("customerId").value = "";
+
+  const button = $("customerForm").querySelector('button[type="submit"]');
+  if (button) button.textContent = "Save Customer";
+
+  renderCustomers();
+  toast("Customer saved successfully.");
+}
+
+function editCustomer(id) {
+  const customer = db.customers.find(item => item.id === id);
+  if (!customer) return;
+
+  editingCustomerId = id;
+
+  $("customerId").value = customer.id;
+  $("customerFullName").value = customer.name || "";
+  $("customerPhone").value = customer.phone || "";
+  $("customerAddress").value = customer.address || "";
+  $("customerNotes").value = customer.notes || "";
+
+  const button = $("customerForm").querySelector('button[type="submit"]');
+  if (button) button.textContent = "Update Customer";
+
+  $("customerForm").scrollIntoView({ behavior: "smooth" });
+}
+
+async function deleteCustomer(id) {
+  if (!confirm("Are you sure you want to delete this customer?")) return;
+
+  db.customers = db.customers.filter(item => item.id !== id);
+
+  await saveData();
+  renderCustomers();
+  $("customerLedger").innerHTML = "Select a customer to view ledger.";
+
+  toast("Customer deleted successfully.");
+}
+
+function renderCustomers() {
+  const container = $("customerTable");
+  if (!container) return;
+
+  if (!Array.isArray(db.customers)) {
+    db.customers = [];
+  }
+
+  const search = ($("customerSearch")?.value || "").toLowerCase();
+
+  const customers = db.customers.filter(customer =>
+    (customer.name || "").toLowerCase().includes(search) ||
+    (customer.phone || "").toLowerCase().includes(search)
+  );
+
+  if (!customers.length) {
+    container.innerHTML = "<p>No customers found.</p>";
+    return;
+  }
+
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${customers.map(customer => `
+          <tr>
+            <td>${escapeHTML(customer.name)}</td>
+            <td>${escapeHTML(customer.phone || "")}</td>
+            <td>${escapeHTML(customer.address || "")}</td>
+            <td>
+              <button class="text-btn" data-customer-edit="${escapeHTML(customer.id)}">Edit</button>
+              <button class="text-btn" data-customer-delete="${escapeHTML(customer.id)}">Delete</button>
+              <button class="text-btn" data-customer-ledger="${escapeHTML(customer.id)}">Ledger</button>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
 
  /* ================= PRINT INVOICE ================= */
 function printInvoice(saleId) {
