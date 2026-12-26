@@ -1268,7 +1268,18 @@ async function saveCustomer(event) {
   const button = $("customerForm").querySelector('button[type="submit"]');
   if (button) button.textContent = "Save Customer";
 
+  function renderAll() {
+  renderDashboard();
+  renderInventory();
+  renderBillProducts();
+  renderCart();
+  renderPurchaseOptions();
+  renderPurchases();
+  renderReports();
+  renderExpenses();
+  renderStaff();
   renderCustomers();
+}
   toast("Customer saved successfully.");
 }
 
