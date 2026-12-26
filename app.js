@@ -568,6 +568,7 @@ function go(page) {
   dashboard:"Dashboard",
   inventory:"Inventory",
   billing:"Sales & Billing",
+  salesReturn:"Sales Return",
   purchases:"Purchases",
   reports:"Reports",
   expenses:"Expenses",
