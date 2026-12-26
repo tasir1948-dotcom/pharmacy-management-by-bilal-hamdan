@@ -606,7 +606,8 @@ if ($("statStockValue")) {
   const urgentExpiry = medicines.filter(isUrgentExpiring);
 const expiredMedicines = medicines.filter(isExpired);
   if($("statMedicines"))$("statMedicines").textContent=medicines.length;
-  if($("statSales"))$("statSales").textContent=money(sales.reduce((n,s)=>n+Number(s.total||0),0));
+  if($("statSales"))$("statSales").textContent=money(netTodaySales);
+if($("statSalesReturn"))$("statSalesReturn").textContent=money(salesReturnToday);
   if($("statSaleCount"))$("statSaleCount").textContent=`${sales.length} transactions`;
   if($("statLow"))$("statLow").textContent=low.length;
   if($("statExpiry"))$("statExpiry").textContent=expiring.length;
