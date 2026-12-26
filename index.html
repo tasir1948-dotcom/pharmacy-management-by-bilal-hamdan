@@ -212,6 +212,76 @@
       </form></article>
       <article class="panel"><div class="panel-heading"><div><h3>Recent purchases</h3><p>Latest stock receipts</p></div></div><div id="purchaseTable" class="table-wrap"></div></article>
     </section>
+    <!-- SALES RETURN PAGE -->
+<section class="page" id="page-salesReturn">
+
+  <div class="page-toolbar">
+    <div>
+      <h2>Sales Return</h2>
+      <p>Return medicines from an existing sale invoice.</p>
+    </div>
+  </div>
+
+  <article class="panel form-panel">
+    <form id="salesReturnForm" class="form-grid">
+
+      <label>
+        Select Original Invoice
+        <select id="returnSaleSelect" required>
+          <option value="">Select Invoice</option>
+        </select>
+      </label>
+
+      <label>
+        Medicine
+        <select id="returnMedicineSelect" required disabled>
+          <option value="">Select Medicine</option>
+        </select>
+      </label>
+
+      <label>
+        Return Quantity
+        <input
+          id="returnQty"
+          type="number"
+          min="1"
+          step="1"
+          required
+          placeholder="Enter quantity"
+        >
+      </label>
+
+      <label>
+        Return Amount
+        <input
+          id="returnAmount"
+          type="text"
+          readonly
+          placeholder="Rs 0"
+        >
+      </label>
+
+      <button type="submit" class="btn-primary">
+        Process Sales Return
+      </button>
+
+    </form>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Sales Return History</h3>
+        <p>Previously returned medicines and amounts.</p>
+      </div>
+    </div>
+
+    <div id="salesReturnTable" class="table-wrap">
+      <p class="empty-state">No sales returns recorded yet.</p>
+    </div>
+  </article>
+
+</section>
 
     <section class="page" id="page-reports">
       <div class="page-toolbar"><div><h2>Reports</h2><p>Review recorded sales and pharmacy activity.</p></div><div class="row gap-2">
