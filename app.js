@@ -581,6 +581,13 @@ function go(page) {
 /* ================= DASHBOARD ================= */
 function renderDashboard() {
   const medicines=db.medicines, sales=db.sales.filter(s=>s.date===today());
+  const salesReturnToday = (db.salesReturns || [])
+  .filter(r => r.date === today())
+  .reduce((total, r) => total + Number(r.amount || 0), 0);
+
+const netTodaySales = sales.reduce(
+  (total, sale) => total + Number(sale.total || 0), 0
+) - salesReturnToday;
 renderStockDonut();  
 const totalStockPayment = medicines.reduce(
   (total, medicine) => {
