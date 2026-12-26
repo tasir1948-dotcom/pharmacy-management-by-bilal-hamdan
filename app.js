@@ -1614,7 +1614,21 @@ $("staffAttendance")?.addEventListener("click", event => {
     String(button.getAttribute("data-attendance-status"))
   );
 });
+// SALES RETURN EVENTS
 
+  $("returnSaleSelect")?.addEventListener("change", () => {
+    updateReturnMedicines();
+  });
+
+  $("returnMedicineSelect")?.addEventListener("change", () => {
+    updateReturnAmount();
+  });
+
+  $("returnQty")?.addEventListener("input", () => {
+    updateReturnAmount();
+  });
+
+  $("salesReturnForm")?.addEventListener("submit", processSalesReturn);
 } // setupEvents ختم
 /* ================= LOGOUT / RENDER ================= */
 function addLogoutButton() {
