@@ -1626,7 +1626,84 @@ function addLogoutButton() {
   actions.appendChild(button);
 }
 /* ================= SALES RETURN DISPLAY ================= */
+function getReturnedQty(saleId, medicineId) {
+  return (db.salesReturns || [])
+    .filter(r =>
+      r.saleId === saleId &&
+      r.medicineId === medicineId
+    )
+    .reduce((total, r) => total + Number(r.qty || 0), 0);
+}
 
+function updateReturnMedicines() {
+  const saleId = $("returnSaleSelect")?.value;
+  const medicineSelect = $("returnMedicineSelect");
+  const qtyInput = $("returnQty");
+  const amountInput = $("returnAmount");
+
+  if (!medicineSelect) return;
+
+  medicineSelect.innerHTML =
+    `<option value="">Select Medicine</option>`;
+
+  if (qtyInput) qtyInput.value = "";
+  if (amountInput) amountInput.value = "";
+
+  medicineSelect.disabled = true;
+
+  const sale = db.sales.find(s => s.id === saleId);
+  if (!sale) return;
+
+  const availableItems = (sale.items || []).filter(item => {
+    const soldQty = Number(item.qty || 0);
+    const returnedQty = getReturnedQty(sale.id, item.id);
+    return soldQty > returnedQty;
+  });
+
+  availableItems.forEach(item => {
+    const remaining =
+      Number(item.qty || 0) -
+      getReturnedQty(sale.id, item.id);
+
+    medicineSelect.insertAdjacentHTML(
+      "beforeend",
+      `<option value="${escapeHTML(item.id)}">
+        ${escapeHTML(item.name)} — Remaining: ${remaining}
+      </option>`
+    );
+  });
+
+  medicineSelect.disabled = availableItems.length === 0;
+}
+
+function updateReturnAmount() {
+  const saleId = $("returnSaleSelect")?.value;
+  const medicineId = $("returnMedicineSelect")?.value;
+  const qty = Number($("returnQty")?.value || 0);
+
+  const sale = db.sales.find(s => s.id === saleId);
+  const item = sale?.items?.find(i => i.id === medicineId);
+
+  if (!item || qty <= 0) {
+    if ($("returnAmount")) $("returnAmount").value = money(0);
+    return;
+  }
+
+  const remaining =
+    Number(item.qty || 0) -
+    getReturnedQty(sale.id, item.id);
+
+  if (qty > remaining) {
+    $("returnQty").value = remaining;
+  }
+
+  const validQty = Math.min(qty, remaining);
+  const amount = validQty * Number(item.price || 0);
+
+  if ($("returnAmount")) {
+    $("returnAmount").value = money(amount);
+  }
+}
 function renderSalesReturns() {
 
   const saleSelect = $("returnSaleSelect");
