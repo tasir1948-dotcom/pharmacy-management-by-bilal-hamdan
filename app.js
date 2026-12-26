@@ -86,6 +86,7 @@ function normalizeData(data) {
   return {
     medicines: Array.isArray(data?.medicines) ? data.medicines : [],
     sales: Array.isArray(data?.sales) ? data.sales : [],
+    salesReturns: Array.isArray(data?.salesReturns) ? data.salesReturns : [],
     purchases: Array.isArray(data?.purchases) ? data.purchases : [],
     expenses: Array.isArray(data?.expenses) ? data.expenses : [],
     staff: Array.isArray(data?.staff) ? data.staff : [],
