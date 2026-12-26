@@ -531,3 +531,63 @@
 #sidebar .status-dot {
   background: #16a34a;
 }
+/* PHARMADESK PROFESSIONAL SIDEBAR */
+
+#sidebar {
+  background: #f4f7ff;
+  color: #243b5a;
+  border-right: 1px solid #e5eaf3;
+}
+
+#sidebar .brand strong {
+  color: #102f59;
+}
+
+#sidebar .brand small {
+  color: #718096;
+}
+
+#sidebar .brand-mark {
+  background: #e5edff;
+  color: #174b91;
+}
+
+#sidebar nav {
+  gap: 9px;
+}
+
+#sidebar .nav-link {
+  background: transparent;
+  color: #34445c;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 13px 14px;
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all .2s ease;
+}
+
+#sidebar .nav-link span {
+  color: #52657e;
+}
+
+#sidebar .nav-link:hover {
+  background: #e5edfa;
+  color: #174b91;
+}
+
+#sidebar .nav-link:hover span {
+  color: #174b91;
+}
+
+#sidebar .nav-link.active {
+  background: #104987;
+  color: #ffffff;
+  border-color: #104987;
+  box-shadow: 0 3px 8px rgba(16,73,135,.18);
+}
+
+#sidebar .nav-link.active span {
+  color: #ffffff;
+}
