@@ -1625,6 +1625,61 @@ function addLogoutButton() {
   button.addEventListener("click",async()=>{if(!confirm("Are you sure you want to logout?"))return;try{await signOut(auth);}catch(e){console.error(e);toast("Logout failed.");}});
   actions.appendChild(button);
 }
+/* ================= SALES RETURN DISPLAY ================= */
+
+function renderSalesReturns() {
+
+  const saleSelect = $("returnSaleSelect");
+  const returnTable = $("salesReturnTable");
+
+  if (saleSelect) {
+    const selectedValue = saleSelect.value;
+
+    saleSelect.innerHTML = `
+      <option value="">Select Invoice</option>
+      ${db.sales.map(sale => `
+        <option value="${escapeHTML(sale.id)}">
+          ${escapeHTML(sale.date || "-")} |
+          ${escapeHTML(sale.customer || "Walk-in")} |
+          ${money(sale.total || 0)}
+        </option>
+      `).join("")}
+    `;
+
+    if (db.sales.some(s => s.id === selectedValue)) {
+      saleSelect.value = selectedValue;
+    }
+  }
+
+  if (returnTable) {
+    const returns = [...(db.salesReturns || [])].reverse();
+
+    returnTable.innerHTML = returns.length
+      ? `<table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Medicine</th>
+              <th>Quantity</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${returns.map(item => `
+              <tr>
+                <td>${escapeHTML(item.date || "-")}</td>
+                <td>${escapeHTML(item.customer || "Walk-in")}</td>
+                <td>${escapeHTML(item.medicineName || "-")}</td>
+                <td>${Number(item.qty || 0)}</td>
+                <td>${money(item.amount || 0)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`
+      : `<p class="empty-state">No sales returns recorded yet.</p>`;
+  }
+}
 function renderAll() {
   renderDashboard();
   renderInventory();
