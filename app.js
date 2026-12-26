@@ -1690,6 +1690,7 @@ function renderAll() {
   renderReports();
   renderExpenses();
   renderStaff();
+  renderSalesReturns();
 }
 
 /* ================= APP START ================= */
