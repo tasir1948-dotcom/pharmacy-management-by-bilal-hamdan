@@ -809,7 +809,10 @@ async function completeSale() {
 
   const total = items.reduce((n, i) => n + i.subtotal, 0);
   const paymentMode = $("salePaymentMode").value;
-  const paid = Number($("salePaidAmount")?.value || 0);
+  const paidInput = $("salePaidAmount")?.value.trim();
+const paid = paidInput === ""
+  ? (paymentMode === "Credit" ? 0 : total)
+  : Number(paidInput);
 
   if (!Number.isFinite(paid) || paid < 0) {
     toast("Please enter a valid paid amount.");
