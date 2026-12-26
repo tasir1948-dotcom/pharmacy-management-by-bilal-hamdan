@@ -1732,7 +1732,26 @@ $("staffAttendance")?.addEventListener("click", event => {
     String(button.getAttribute("data-attendance-status"))
   );
 });
+// Customer Management Events
 
+$("customerForm")?.addEventListener("submit", saveCustomer);
+
+$("customerTable")?.addEventListener("click", event => {
+  const edit = event.target.closest("button[data-customer-edit]");
+  const del = event.target.closest("button[data-customer-delete]");
+
+  if (edit) {
+    editCustomer(String(edit.getAttribute("data-customer-edit")));
+    return;
+  }
+
+  if (del) {
+    deleteCustomer(String(del.getAttribute("data-customer-delete")));
+    return;
+  }
+});
+
+$("customerSearch")?.addEventListener("input", renderCustomers);
 } // setupEvents ختم
 /* ================= LOGOUT / RENDER ================= */
 function addLogoutButton() {
