@@ -114,3 +114,100 @@
 #sidebar nav {
   padding-bottom: 20px;
 }
+/* =====================================
+   PHARMADESK PROFESSIONAL SIDEBAR
+===================================== */
+
+#sidebar {
+  background: linear-gradient(180deg, #102f2a 0%, #123b35 55%, #16483d 100%);
+  padding: 25px 15px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+
+#sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#sidebar .nav-link {
+  position: relative;
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #b8cec6;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: all 0.22s ease;
+}
+
+#sidebar .nav-link span {
+  width: 23px;
+  min-width: 23px;
+  font-size: 19px;
+  text-align: center;
+  transition: transform 0.22s ease;
+}
+
+#sidebar .nav-link:hover {
+  background: rgba(255,255,255,0.09);
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.08);
+  transform: translateX(3px);
+}
+
+#sidebar .nav-link:hover span {
+  transform: scale(1.12);
+}
+
+#sidebar .nav-link.active {
+  background: linear-gradient(110deg, #24745f, #1c604f);
+  color: #ffffff;
+  border: 1px solid rgba(150,230,190,0.18);
+  box-shadow: 0 5px 16px rgba(0,0,0,0.16);
+}
+
+#sidebar .nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: #8ce0b5;
+}
+
+#sidebar .nav-link:focus-visible {
+  outline: 2px solid #8ce0b5;
+  outline-offset: 3px;
+}
+
+#sidebar .brand {
+  padding-bottom: 32px;
+}
+
+#sidebar .sidebar-bottom {
+  border-top: 1px solid rgba(255,255,255,0.10);
+  padding-top: 18px;
+  margin-top: auto;
+}
+
+@media(max-width:720px) {
+  #sidebar .nav-link {
+    min-height: 45px;
+    padding: 11px 13px;
+  }
+
+  #sidebar .nav-link.active::before {
+    left: -15px;
+  }
+}
