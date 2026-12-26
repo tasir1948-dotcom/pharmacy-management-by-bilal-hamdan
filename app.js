@@ -1946,7 +1946,35 @@ $("customerForm")?.addEventListener("submit", saveCustomer);
 $("customerTable")?.addEventListener("click", event => {
   const edit = event.target.closest("button[data-customer-edit]");
   const del = event.target.closest("button[data-customer-delete]");
+  const ledger = event.target.closest("button[data-customer-ledger]");
 
+  if (edit) {
+    editCustomer(String(edit.getAttribute("data-customer-edit")));
+    return;
+  }
+
+  if (del) {
+    deleteCustomer(String(del.getAttribute("data-customer-delete")));
+    return;
+  }
+
+  if (ledger) {
+    renderCustomerLedger(
+      String(ledger.getAttribute("data-customer-ledger"))
+    );
+  }
+});
+
+$("customerLedger")?.addEventListener("click", event => {
+  const payment = event.target.closest("button[data-receive-customer-payment]");
+  if (!payment) return;
+
+  receiveCustomerPayment(
+    String(payment.getAttribute("data-receive-customer-payment"))
+  );
+});
+
+$("customerSearch")?.addEventListener("input", renderCustomers);
   if (edit) {
     editCustomer(String(edit.getAttribute("data-customer-edit")));
     return;
