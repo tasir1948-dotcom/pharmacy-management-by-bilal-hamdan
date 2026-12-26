@@ -67,6 +67,7 @@ let authRun = 0;
 let db = {
   medicines: [],
   sales: [],
+  salesReturns: [],
   purchases: [],
   expenses: [],
   staff: [],
