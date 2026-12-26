@@ -285,3 +285,87 @@
     padding: 12px 14px;
   }
 }
+/* ===== PHARMADESK LUXURY NAVIGATION THEME ===== */
+
+#sidebar {
+  background: linear-gradient(180deg, #101827 0%, #151f32 100%);
+  border-right: 1px solid #26344a;
+}
+
+#sidebar .brand-mark {
+  background: #e8f0ff;
+  color: #245de8;
+}
+
+#sidebar .brand small {
+  color: #9aabc5;
+}
+
+#sidebar nav {
+  gap: 9px;
+}
+
+#sidebar .nav-link {
+  position: relative;
+  min-height: 51px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: #19253a;
+  color: #b8c5d8;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 14px;
+  transition: all .25s ease;
+}
+
+#sidebar .nav-link span {
+  width: 25px;
+  min-width: 25px;
+  font-size: 20px;
+}
+
+#sidebar .nav-link:hover {
+  background: #243550;
+  color: #ffffff;
+  border-color: #354b6b;
+  transform: translateX(3px);
+}
+
+#sidebar .nav-link.active {
+  background: linear-gradient(110deg, #2563eb, #397cf5);
+  color: #ffffff;
+  border: 1px solid #6395ff;
+  box-shadow: 0 5px 18px rgba(37,99,235,.30);
+}
+
+#sidebar .nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 5px;
+  background: #bfdbfe;
+}
+
+#sidebar .nav-link:active {
+  transform: scale(.98);
+}
+
+#sidebar .sidebar-bottom {
+  color: #9aabc5;
+  border-top: 1px solid #29364b;
+}
+
+#sidebar .status-dot {
+  background: #38d99a;
+  box-shadow: 0 0 8px #38d99a;
+}
+
+@media(max-width:720px) {
+  #sidebar .nav-link {
+    min-height: 49px;
+  }
+}
