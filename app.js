@@ -569,7 +569,8 @@ function go(page) {
   purchases:"Purchases",
   reports:"Reports",
   expenses:"Expenses",
-  staff:"Staff Management"
+  staff:"Staff Management",
+customers:"Customer Management"
 };
   if($("pageTitle"))$("pageTitle").textContent=titles[page]||page;
   $("sidebar")?.classList.remove("open"); renderAll();
