@@ -1306,9 +1306,7 @@ function renderCustomers() {
   const container = $("customerTable");
   if (!container) return;
 
-  if (!Array.isArray(db.customers)) {
-    db.customers = [];
-  }
+  if (!Array.isArray(db.customers)) db.customers = [];
 
   const search = ($("customerSearch")?.value || "").toLowerCase();
 
@@ -1350,6 +1348,169 @@ function renderCustomers() {
   `;
 }
 
+function renderCustomerLedger(customerId) {
+  const box = $("customerLedger");
+  if (!box) return;
+
+  const customer = db.customers.find(c => c.id === customerId);
+  if (!customer) {
+    box.innerHTML = "Customer not found.";
+    return;
+  }
+
+  const sales = (db.sales || []).filter(sale =>
+    sale.customerId
+      ? sale.customerId === customerId
+      : (sale.customer || "").trim().toLowerCase() ===
+        (customer.name || "").trim().toLowerCase()
+  );
+
+  let total = 0;
+  let paid = 0;
+  let remaining = 0;
+
+  sales.forEach(sale => {
+    const saleTotal = Number(sale.total || 0);
+    const salePaid = sale.paid !== undefined
+      ? Number(sale.paid)
+      : (sale.paymentMode === "Credit" ? 0 : saleTotal);
+
+    total += saleTotal;
+    paid += salePaid;
+    remaining += Math.max(0, saleTotal - salePaid);
+  });
+
+  box.innerHTML = `
+    <h3>${escapeHTML(customer.name)}</h3>
+    <p>Phone: ${escapeHTML(customer.phone || "-")}</p>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span>Total Purchase</span>
+        <strong>${money(total)}</strong>
+      </article>
+      <article class="stat-card">
+        <span>Total Paid</span>
+        <strong>${money(paid)}</strong>
+      </article>
+      <article class="stat-card">
+        <span>Remaining Balance</span>
+        <strong>${money(remaining)}</strong>
+      </article>
+    </div>
+
+    <h3>Payment History & Sales</h3>
+
+    ${sales.length ? `
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Paid</th>
+            <th>Remaining</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sales.map(sale => {
+            const salePaid = sale.paid !== undefined
+              ? Number(sale.paid)
+              : (sale.paymentMode === "Credit" ? 0 : Number(sale.total || 0));
+
+            return `
+              <tr>
+                <td>${escapeHTML(sale.date || "")}</td>
+                <td>${money(sale.total)}</td>
+                <td>${money(salePaid)}</td>
+                <td>${money(Math.max(0, Number(sale.total || 0) - salePaid))}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    ` : "<p>No sales recorded for this customer.</p>"}
+
+    ${remaining > 0 ? `
+      <h3>Receive Payment</h3>
+      <label>Amount Received (Rs)
+        <input id="customerPaymentAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount">
+      </label>
+      <label>Payment Mode
+        <select id="customerPaymentMode">
+          <option value="Cash">Cash</option>
+          <option value="EasyPaisa">EasyPaisa</option>
+          <option value="JazzCash">JazzCash</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" data-receive-customer-payment="${escapeHTML(customerId)}">
+        Receive Payment
+      </button>
+    ` : "<p>No remaining balance.</p>"}
+  `;
+}
+
+async function receiveCustomerPayment(customerId) {
+  const amount = Number($("customerPaymentAmount")?.value || 0);
+  const mode = $("customerPaymentMode")?.value || "Cash";
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    toast("Enter a valid payment amount.");
+    return;
+  }
+
+  const customer = db.customers.find(c => c.id === customerId);
+  if (!customer) return;
+
+  const sales = (db.sales || [])
+    .filter(sale =>
+      sale.customerId
+        ? sale.customerId === customerId
+        : (sale.customer || "").trim().toLowerCase() ===
+          (customer.name || "").trim().toLowerCase()
+    )
+    .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+  let remainingPayment = amount;
+
+  for (const sale of sales) {
+    const saleTotal = Number(sale.total || 0);
+    const salePaid = sale.paid !== undefined
+      ? Number(sale.paid)
+      : (sale.paymentMode === "Credit" ? 0 : saleTotal);
+
+    const due = Math.max(0, saleTotal - salePaid);
+    if (due <= 0) continue;
+
+    const allocation = Math.min(due, remainingPayment);
+
+    if (!Array.isArray(sale.payments)) sale.payments = [];
+
+    sale.payments.push({
+      id: makeId(),
+      amount: allocation,
+      date: today(),
+      mode
+    });
+
+    sale.paid = salePaid + allocation;
+    sale.remaining = Math.max(0, saleTotal - sale.paid);
+
+    remainingPayment -= allocation;
+
+    if (remainingPayment <= 0) break;
+  }
+
+  if (remainingPayment > 0) {
+    toast("Payment exceeds customer balance.");
+    return;
+  }
+
+  await saveData();
+  renderCustomerLedger(customerId);
+  toast("Customer payment saved successfully.");
+}
  /* ================= PRINT INVOICE ================= */
 function printInvoice(saleId) {
   const sale = db.sales.find(s => s.id === saleId);
