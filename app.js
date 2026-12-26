@@ -780,51 +780,93 @@ function changeCartQty(id,amount) {
   renderCart();
 }
 async function completeSale() {
-  if(!cart.length){
+  if (!cart.length) {
     toast("Please add items to the bill.");
     return;
   }
 
-  for(const item of cart){
-    const m=db.medicines.find(x=>x.id===item.id);
-    if(!m||Number(m.qty)<item.qty||isExpired(m)){
+  for (const item of cart) {
+    const m = db.medicines.find(x => x.id === item.id);
+
+    if (!m || Number(m.qty) < item.qty || isExpired(m)) {
       toast(`Stock problem: ${item.name}`);
       return;
     }
   }
 
-  const items=cart.map(i=>{
-    const m=db.medicines.find(x=>x.id===i.id);
-    const cost=Number(m.cost||0);
+  const items = cart.map(i => {
+    const m = db.medicines.find(x => x.id === i.id);
+    const cost = Number(m.cost || 0);
 
     return {
       ...i,
       cost,
-      subtotal:i.price*i.qty,
-      totalCost:cost*i.qty,
-      profit:(Number(i.price)-cost)*i.qty
+      subtotal: i.price * i.qty,
+      totalCost: cost * i.qty,
+      profit: (Number(i.price) - cost) * i.qty
     };
   });
 
-  const total=items.reduce((n,i)=>n+i.subtotal,0);
-  const paymentMode=$("salePaymentMode").value;
+  const total = items.reduce((n, i) => n + i.subtotal, 0);
+  const paymentMode = $("salePaymentMode").value;
+  const paid = Number($("salePaidAmount")?.value || 0);
 
-  for(const item of cart){
-    const m=db.medicines.find(x=>x.id===item.id);
-    m.qty=Number(m.qty)-item.qty;
+  if (!Number.isFinite(paid) || paid < 0) {
+    toast("Please enter a valid paid amount.");
+    return;
   }
 
+  if (paid > total) {
+    toast("Paid amount cannot be greater than total.");
+    return;
+  }
+
+  const customerName =
+    $("customerName")?.value.trim() || "Walk-in";
+
+  const remaining = total - paid;
+
+  if (remaining > 0 && customerName === "Walk-in") {
+    toast("Please enter customer name for unpaid balance.");
+    return;
+  }
+
+  const customer = Array.isArray(db.customers)
+    ? db.customers.find(c =>
+        (c.name || "").trim().toLowerCase() ===
+        customerName.trim().toLowerCase()
+      )
+    : null;
+
+  for (const item of cart) {
+    const m = db.medicines.find(x => x.id === item.id);
+    m.qty = Number(m.qty) - item.qty;
+  }
+
+  const saleId = makeId();
+
   db.sales.push({
-    id:makeId(),
-    date:today(),
-    customer:$("customerName")?.value.trim()||"Walk-in",
+    id: saleId,
+    date: today(),
+    customer: customerName,
+    customerId: customer?.id || "",
     paymentMode,
     items,
-    total
+    total,
+    paid,
+    remaining,
+    payments: paid > 0 ? [{
+      id: makeId(),
+      amount: paid,
+      date: today(),
+      mode: paymentMode
+    }] : []
   });
 
-  cart=[];
-  if($("customerName"))$("customerName").value="";
+  cart = [];
+
+  if ($("customerName")) $("customerName").value = "";
+  if ($("salePaidAmount")) $("salePaidAmount").value = "0";
 
   await saveData();
   renderAll();
