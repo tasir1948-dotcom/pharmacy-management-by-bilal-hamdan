@@ -1637,6 +1637,19 @@ $("staffAttendance")?.addEventListener("click", event => {
   });
 
   $("salesReturnForm")?.addEventListener("submit", processSalesReturn);
+  // ADVANCED SECURITY DIALOG
+  $("openAdvancedSecurity")?.addEventListener("click", () => {
+    if (currentUser?.uid !== ADMIN_UID) {
+      toast("Only Admin can manage security settings.");
+      return;
+    }
+
+    $("advancedSecurityDialog")?.showModal();
+  });
+
+  $("closeAdvancedSecurity")?.addEventListener("click", () => {
+    $("advancedSecurityDialog")?.close();
+  });
 } // setupEvents ختم
 /* ================= LOGOUT / RENDER ================= */
 function addLogoutButton() {
