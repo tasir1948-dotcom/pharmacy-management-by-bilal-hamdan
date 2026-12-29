@@ -1928,7 +1928,11 @@ $("sidebar")?.style.removeProperty("display");
     document.querySelector(".main")?.style.removeProperty("display");
     await loadCloud();
     if(thisRun!==authRun||!auth.currentUser||auth.currentUser.uid!==user.uid)return;
-    setupEvents(); addLogoutButton(); addAdminButton(); renderAll();
+    setupEvents();
+setupAdvancedSecurityUI();
+addLogoutButton();
+addAdminButton();
+renderAll();
     $("loginOverlay")?.remove(); toast("PharmaDesk ready.");
   } catch(error) {
     console.error("App startup error:",error);
