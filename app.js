@@ -1637,54 +1637,7 @@ $("staffAttendance")?.addEventListener("click", event => {
   });
 
   $("salesReturnForm")?.addEventListener("submit", processSalesReturn);
-  // ADVANCED SECURITY DIALOG
-  $("openAdvancedSecurity")?.addEventListener("click", () => {
-    if (currentUser?.uid !== ADMIN_UID) {
-      toast("Only Admin can manage security settings.");
-      return;
-    }
-
-    $("advancedSecurityDialog")?.showModal();
-  });
-
-  $("closeAdvancedSecurity")?.addEventListener("click", () => {
-    $("advancedSecurityDialog")?.close();
-  });
-}
-// ADVANCED SECURITY SAVE
-$("advancedSecurityForm")?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  if (currentUser?.uid !== ADMIN_UID) {
-    toast("Only Admin can save security settings.");
-    return;
-  }
-
-  const securitySettings = {};
-
-  [
-    "protectTodaySales",
-    "protectStockValue",
-    "protectProfitLoss",
-    "protectPurchases",
-    "protectExpenses",
-    "protectStaff"
-  ].forEach(id => {
-    securitySettings[id] = $(id)?.checked === true;
-  });
-
-  db.settings = db.settings || {};
-  db.settings.advancedSecurity = securitySettings;
-
-  try {
-    await saveData();
-    toast("Security settings saved successfully.");
-    $("advancedSecurityDialog")?.close();
-  } catch (error) {
-    console.error(error);
-    toast("Unable to save security settings.");
-  }
-});// setupEvents ختم
+} // setupEvents ختم
 /* ================= LOGOUT / RENDER ================= */
 function addLogoutButton() {
   const actions=document.querySelector(".top-actions");
@@ -1928,11 +1881,7 @@ $("sidebar")?.style.removeProperty("display");
     document.querySelector(".main")?.style.removeProperty("display");
     await loadCloud();
     if(thisRun!==authRun||!auth.currentUser||auth.currentUser.uid!==user.uid)return;
-    setupEvents();
-setupAdvancedSecurityUI();
-addLogoutButton();
-addAdminButton();
-renderAll();
+    setupEvents(); addLogoutButton(); addAdminButton(); renderAll();
     $("loginOverlay")?.remove(); toast("PharmaDesk ready.");
   } catch(error) {
     console.error("App startup error:",error);
@@ -2149,59 +2098,3 @@ function exportExpensePDF() {
     total
   );
 }
-/* ================= ADVANCED SECURITY ================= */
-
-const ADVANCED_SECURITY_SECTIONS = [
-  { id: "protectTodaySales", label: "Today's Sales" },
-  { id: "protectStockValue", label: "Total Stock Payment" },
-  { id: "protectProfitLoss", label: "Profit & Loss" },
-  { id: "protectPurchases", label: "Purchase Amount" },
-  { id: "protectExpenses", label: "Expenses" },
-  { id: "protectStaff", label: "Staff Management" }
-];
-
-function openAdvancedSecurity() {
-  if (currentUser?.uid !== ADMIN_UID) {
-    toast("Only Admin can manage security settings.");
-    return;
-  }
-
-  const dialog = $("advancedSecurityDialog");
-  if (!dialog) {
-    toast("Advanced Security dialog not found in index.html.");
-    return;
-  }
-
-  dialog.showModal();
-}
-
-function closeAdvancedSecurity() {
-  $("advancedSecurityDialog")?.close();
-}
-
-function loadAdvancedSecurityOptions() {
-  const settings = db.settings?.advancedSecurity || {};
-
-  ADVANCED_SECURITY_SECTIONS.forEach(section => {
-    const checkbox = $(section.id);
-    if (checkbox) {
-      checkbox.checked = settings[section.id] === true;
-    }
-  });
-}
-
-function setupAdvancedSecurityUI() {
-  $("openAdvancedSecurity")?.addEventListener(
-    "click",
-    openAdvancedSecurity
-  );
-
-  $("closeAdvancedSecurity")?.addEventListener(
-    "click",
-    closeAdvancedSecurity
-  );
-
-  loadAdvancedSecurityOptions();
-}
-
-/* ================= END ADVANCED SECURITY ================= */
