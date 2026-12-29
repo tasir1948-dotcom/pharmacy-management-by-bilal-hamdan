@@ -2111,3 +2111,59 @@ function exportExpensePDF() {
     total
   );
 }
+/* ================= ADVANCED SECURITY ================= */
+
+const ADVANCED_SECURITY_SECTIONS = [
+  { id: "protectTodaySales", label: "Today's Sales" },
+  { id: "protectStockValue", label: "Total Stock Payment" },
+  { id: "protectProfitLoss", label: "Profit & Loss" },
+  { id: "protectPurchases", label: "Purchase Amount" },
+  { id: "protectExpenses", label: "Expenses" },
+  { id: "protectStaff", label: "Staff Management" }
+];
+
+function openAdvancedSecurity() {
+  if (currentUser?.uid !== ADMIN_UID) {
+    toast("Only Admin can manage security settings.");
+    return;
+  }
+
+  const dialog = $("advancedSecurityDialog");
+  if (!dialog) {
+    toast("Advanced Security dialog not found in index.html.");
+    return;
+  }
+
+  dialog.showModal();
+}
+
+function closeAdvancedSecurity() {
+  $("advancedSecurityDialog")?.close();
+}
+
+function loadAdvancedSecurityOptions() {
+  const settings = db.settings?.advancedSecurity || {};
+
+  ADVANCED_SECURITY_SECTIONS.forEach(section => {
+    const checkbox = $(section.id);
+    if (checkbox) {
+      checkbox.checked = settings[section.id] === true;
+    }
+  });
+}
+
+function setupAdvancedSecurityUI() {
+  $("openAdvancedSecurity")?.addEventListener(
+    "click",
+    openAdvancedSecurity
+  );
+
+  $("closeAdvancedSecurity")?.addEventListener(
+    "click",
+    closeAdvancedSecurity
+  );
+
+  loadAdvancedSecurityOptions();
+}
+
+/* ================= END ADVANCED SECURITY ================= */
