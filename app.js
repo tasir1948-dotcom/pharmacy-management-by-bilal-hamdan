@@ -1650,7 +1650,41 @@ $("staffAttendance")?.addEventListener("click", event => {
   $("closeAdvancedSecurity")?.addEventListener("click", () => {
     $("advancedSecurityDialog")?.close();
   });
-} // setupEvents ختم
+}
+// ADVANCED SECURITY SAVE
+$("advancedSecurityForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (currentUser?.uid !== ADMIN_UID) {
+    toast("Only Admin can save security settings.");
+    return;
+  }
+
+  const securitySettings = {};
+
+  [
+    "protectTodaySales",
+    "protectStockValue",
+    "protectProfitLoss",
+    "protectPurchases",
+    "protectExpenses",
+    "protectStaff"
+  ].forEach(id => {
+    securitySettings[id] = $(id)?.checked === true;
+  });
+
+  db.settings = db.settings || {};
+  db.settings.advancedSecurity = securitySettings;
+
+  try {
+    await saveData();
+    toast("Security settings saved successfully.");
+    $("advancedSecurityDialog")?.close();
+  } catch (error) {
+    console.error(error);
+    toast("Unable to save security settings.");
+  }
+});// setupEvents ختم
 /* ================= LOGOUT / RENDER ================= */
 function addLogoutButton() {
   const actions=document.querySelector(".top-actions");
