@@ -162,7 +162,45 @@
       </div>
       <article class="panel"><div class="panel-heading"><div><h3>Recent sales</h3><p>Latest transactions</p></div><button class="text-btn" data-go="reports">All reports →</button></div><div id="recentSales" class="table-wrap"></div></article>
     </section>
+<dialog id="advancedSecurityDialog" class="modal">
+  <form id="advancedSecurityForm">
+    <div class="modal-head">
+      <div>
+        <h2>Advanced Security</h2>
+        <p>Manage Admin Password and protected sections.</p>
+      </div>
+      <button type="button" class="close-btn"
+        id="closeAdvancedSecurity">×</button>
+    </div>
 
+    <label>Admin Password
+      <input type="password" id="adminSecurityPassword"
+        placeholder="Enter Admin Password">
+    </label>
+
+    <label>Confirm Admin Password
+      <input type="password" id="confirmAdminSecurityPassword"
+        placeholder="Confirm Admin Password">
+    </label>
+
+    <h3>Protected Sections</h3>
+
+    <div class="form-grid">
+      <label><input type="checkbox" id="protectTodaySales"> Today's Sales</label>
+      <label><input type="checkbox" id="protectStockValue"> Total Stock Payment</label>
+      <label><input type="checkbox" id="protectProfitLoss"> Profit & Loss</label>
+      <label><input type="checkbox" id="protectPurchases"> Purchase Amount</label>
+      <label><input type="checkbox" id="protectExpenses"> Expenses</label>
+      <label><input type="checkbox" id="protectStaff"> Staff Management</label>
+    </div>
+
+    <div class="modal-actions">
+      <button type="submit" class="btn btn-primary">
+        Save Security Settings
+      </button>
+    </div>
+  </form>
+</dialog>
    <section class="page" id="page-inventory">
   <div class="page-toolbar">
     <div>
