@@ -176,6 +176,9 @@ function createLogin() {
       <p id="loginMessage"></p>
     </div>`;
   document.body.appendChild(overlay);
+  const card = overlay.querySelector(".login-card");
+card.style.position = "absolute";
+card.style.bottom = "25px";
   $("forgotPasswordBtn").addEventListener("click", forgotPassword);
   $("loginBtn").addEventListener("click", loginUser);
   $("registerBtn").addEventListener("click", registerUser);
