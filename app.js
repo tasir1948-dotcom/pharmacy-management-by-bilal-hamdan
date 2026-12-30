@@ -149,7 +149,7 @@ function addAuthStyles() {
     #loginOverlay{
       background-image:linear-gradient(rgba(255,255,255,.20),rgba(255,255,255,.20)),url("./WhatsApp%20Image%202026-12-30%20at%2012.28.16%20AM.jpeg");
       background-size:cover;
-      background-position:center;
+      background-position:right center;
       background-repeat:no-repeat;
     }
   `;
