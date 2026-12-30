@@ -130,6 +130,10 @@ function addAuthStyles() {
   style.textContent = `
     #loginOverlay,#accessOverlay{position:fixed;inset:0;z-index:999999;background:#f2f6f5;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,sans-serif;overflow:auto}
     .login-card,.access-card{width:100%;max-width:390px;background:white;padding:30px 24px;border-radius:18px;box-shadow:0 12px 45px rgba(0,0,0,.10);text-align:center;box-sizing:border-box}
+    #loginOverlay{
+  align-items:flex-end;
+  padding-bottom:25px;
+}
     .login-logo{width:55px;height:55px;margin:auto auto 12px;display:grid;place-items:center;border-radius:15px;background:#123b35;color:white;font-size:30px}
     .login-card h2,.access-card h2{margin:8px 0;color:#123b35}
     .login-card p,.access-card p{color:#687b77;font-size:13px;line-height:1.6}
