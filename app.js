@@ -128,12 +128,8 @@ function addAuthStyles() {
   const style = document.createElement("style");
   style.id = "authStyles";
   style.textContent = `
-    #loginOverlay,#accessOverlay{position:fixed;inset:0;z-index:999999;background:#f2f6f5;display:flex;align-items:flex-end;justify-content:center;padding:18px;font-family:Arial,sans-serif;overflow:auto}
+    #loginOverlay,#accessOverlay{position:fixed;inset:0;z-index:999999;background:#f2f6f5;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,sans-serif;overflow:auto}
     .login-card,.access-card{width:100%;max-width:390px;background:white;padding:30px 24px;border-radius:18px;box-shadow:0 12px 45px rgba(0,0,0,.10);text-align:center;box-sizing:border-box}
-    #loginOverlay{
-  align-items:flex-end;
-  padding-bottom:25px;
-}
     .login-logo{width:55px;height:55px;margin:auto auto 12px;display:grid;place-items:center;border-radius:15px;background:#123b35;color:white;font-size:30px}
     .login-card h2,.access-card h2{margin:8px 0;color:#123b35}
     .login-card p,.access-card p{color:#687b77;font-size:13px;line-height:1.6}
@@ -150,12 +146,6 @@ function addAuthStyles() {
     .request-actions button{flex:1;min-width:110px;border:0;padding:10px;border-radius:7px;color:white;cursor:pointer}
     .approve-request{background:#16794b}.reject-request{background:#bd3434}
     .admin-close{background:#123b35;color:white;border:0;padding:10px 16px;border-radius:7px;cursor:pointer}
-    #loginOverlay{
-      background-image:linear-gradient(rgba(255,255,255,.20),rgba(255,255,255,.20)),url("./WhatsApp%20Image%202026-12-30%20at%2012.28.16%20AM.jpeg");
-      background-size:cover;
-      background-position:right center;
-      background-repeat:no-repeat;
-    }
   `;
   document.head.appendChild(style);
 }
@@ -176,9 +166,6 @@ function createLogin() {
       <p id="loginMessage"></p>
     </div>`;
   document.body.appendChild(overlay);
-  const card = overlay.querySelector(".login-card");
-card.style.position = "absolute";
-card.style.bottom = "25px";
   $("forgotPasswordBtn").addEventListener("click", forgotPassword);
   $("loginBtn").addEventListener("click", loginUser);
   $("registerBtn").addEventListener("click", registerUser);
