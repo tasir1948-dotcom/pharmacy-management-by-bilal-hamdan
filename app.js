@@ -128,7 +128,7 @@ function addAuthStyles() {
   const style = document.createElement("style");
   style.id = "authStyles";
   style.textContent = `
-    #loginOverlay,#accessOverlay{position:fixed;inset:0;z-index:999999;background:#f2f6f5;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,sans-serif;overflow:auto}
+    #loginOverlay,#accessOverlay{position:fixed;inset:0;z-index:999999;background:#f2f6f5;display:flex;align-items:flex-end;justify-content:center;padding:18px;font-family:Arial,sans-serif;overflow:auto}
     .login-card,.access-card{width:100%;max-width:390px;background:white;padding:30px 24px;border-radius:18px;box-shadow:0 12px 45px rgba(0,0,0,.10);text-align:center;box-sizing:border-box}
     #loginOverlay{
   align-items:flex-end;
